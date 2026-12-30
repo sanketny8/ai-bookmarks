@@ -47,7 +47,6 @@ def generate_html(folders, timestamp, total, empty_count):
         "<body>",
         "<h1>AI Bookmarks</h1>",
         f"<p>Last updated: {timestamp} | {total} links | {len(folders)} categories</p>",
-        '<p><a href="index-with-checkboxes.html">Open the interactive roadmap &amp; checklist &rarr;</a></p>',
         "<hr>",
         "",
         "<!-- Table of Contents -->",
