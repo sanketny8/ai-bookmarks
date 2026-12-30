@@ -22,13 +22,6 @@ CHROME_BOOKMARKS = os.path.expanduser(
 # Category rules: (folder_name, keywords_in_title_or_url)
 # First match wins. More specific rules go first.
 RULES = [
-    # --- Junk / Non-AI (separate so you can see them) ---
-    ("Non-AI / Personal", [
-        "harmonshirt", "super sale", "netmirror", "movies and series",
-        "instagram.com", "manji mali", "firebase studio", "matchguard",
-        "spotyy", "uplers", "zscaler", "internet security",
-        "new tab", "google search",
-    ]),
 
     # --- GPU & CUDA ---
     ("GPU & CUDA", [
@@ -153,6 +146,16 @@ RULES = [
         "aleksa", "tokens for thoughts",
     ]),
 
+    # --- Podcasts & Videos (YouTube catch-all) ---
+    ("Podcasts & Videos", [
+        "youtube.com", "youtu.be",
+    ]),
+
+    # --- X & Twitter Threads (catch-all) ---
+    ("X & Twitter Threads", [
+        "x.com/", "twitter.com",
+    ]),
+
     # --- Tools & Repos ---
     ("Tools & Repos", [
         "github.com", "huggingface", "spaces",
@@ -269,17 +272,13 @@ def main():
         total_sorted += len(links)
 
     if uncategorized:
-        print(f"\n{'='*60}")
-        print(f"  Uncategorized — stays in top level ({len(uncategorized)} links)")
-        print(f"{'='*60}")
-        for link in uncategorized:
-            print(f"   {link['name'][:80]}")
+        print(f"\n  {len(uncategorized)} links removed — not categorized as AI")
 
     print(f"\n--- Summary ---")
     print(f"  {len(categories)} folders")
     print(f"  {total_sorted} categorized")
-    print(f"  {len(uncategorized)} uncategorized")
-    print(f"  {total_sorted + len(uncategorized)} total (0 lost)")
+    print(f"  {len(uncategorized)} removed (not AI)")
+    print(f"  {total_sorted} total AI bookmarks")
 
     if dry_run:
         print(f"\n  DRY RUN — no changes made. Run with --apply to modify bookmarks.")
@@ -290,7 +289,6 @@ def main():
     shutil.copy2(CHROME_BOOKMARKS, backup_path)
     print(f"\nBackup saved to: {backup_path}")
 
-    # Pre-created empty folders for future bookmarks
     EMPTY_FOLDERS = [
         "Computer Vision",
         "MLOps & Deployment",
@@ -310,6 +308,7 @@ def main():
         "Memory & Context",
         "Code Generation",
         "AI Hardware",
+        "Niche Projects",
     ]
 
     # Build new children list for AI folder
@@ -330,9 +329,6 @@ def main():
 
     # Sort all folders alphabetically, uncategorized links at the end
     new_children.sort(key=lambda x: (x["type"] != "folder", x.get("name", "")))
-
-    # Uncategorized stay as top-level links
-    new_children.extend(uncategorized)
 
     ai_folder["children"] = new_children
 
