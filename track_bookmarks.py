@@ -1129,6 +1129,7 @@ def generate_html(bookmarks_data, roadmap, timestamp):
     parts.append('<meta charset="utf-8">')
     parts.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
     parts.append('<title>AI Learning Roadmap &amp; Bookmarks</title>')
+    parts.append('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ctext y=\'.9em\' font-size=\'90\'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">')
     parts.append('<style>' + CSS + '</style>')
     parts.append('</head>')
     parts.append('<body>')
