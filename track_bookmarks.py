@@ -405,93 +405,130 @@ h1,h2,h3{font-weight:800}
 
 /* ---------- projects tab ---------- */
 #view-projects{padding-top:26px;}
-#projects-wrap{max-width:1120px;margin:0 auto;}
-.projects-hero{background:linear-gradient(135deg,#faf5ff 0%,#fdf2f8 48%,#fff7ed 100%);border:1px solid #f3e8ff;border-radius:22px;padding:32px 36px;margin-bottom:22px;}
+#projects-wrap{max-width:1180px;margin:0 auto;}
+.projects-hero{background:linear-gradient(135deg,#faf5ff 0%,#fdf2f8 48%,#fff7ed 100%);border:1px solid #f3e8ff;border-radius:22px;padding:30px 34px;margin-bottom:24px;}
 .ph-eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7e22ce;background:#fff;border:1px solid #e9d5ff;padding:4px 11px;border-radius:99px;margin-bottom:12px;}
 .projects-hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px;max-width:820px;}
-.ph-sub{font-size:15.5px;color:#475569;max-width:820px;margin:0 0 22px;}
+.ph-sub{font-size:15px;color:#475569;max-width:830px;margin:0 0 20px;line-height:1.55;}
 .ph-stats{display:flex;flex-wrap:wrap;gap:10px;}
-.ph-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;min-width:112px;}
+.ph-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;min-width:104px;}
 .ph-stat strong{font-size:22px;line-height:1.15;}
 .ph-stat span{font-size:12px;color:var(--muted);font-weight:600;}
-.projects-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
-.proj-filters{display:flex;flex-wrap:wrap;gap:7px;}
-.pf-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit;}
+.projects-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.proj-filters{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.pf-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit;line-height:1.3;transition:border-color .12s,background .12s,color .12s;}
 .pf-chip:hover{border-color:#c4b5fd;color:#1e293b;}
 .pf-chip.active{background:#0f172a;border-color:#0f172a;color:#fff;}
 .pf-count{font-size:10.5px;background:#f1f5f9;color:#64748b;border-radius:99px;padding:1px 6px;font-weight:800;}
 .pf-chip.active .pf-count{background:rgba(255,255,255,.18);color:#fff;}
-.proj-toggle{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;}
-.proj-toggle input{width:15px;height:15px;accent-color:#4f46e5;cursor:pointer;}
-.proj-list{display:flex;flex-direction:column;gap:18px;}
+.proj-toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;background:#fff;border:1px solid var(--border);border-radius:99px;padding:5px 11px;}
+.proj-toggle input{width:14px;height:14px;accent-color:#4f46e5;cursor:pointer;margin:0;}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;}
 .proj-hidden{display:none !important;}
 .proj-empty{margin:6px 0 4px;padding:28px 18px;text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13.5px;font-weight:600;}
-.project-card{background:#fff;border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:18px;padding:20px 22px 18px;box-shadow:var(--shadow);scroll-margin-top:86px;transition:box-shadow .15s,border-color .15s;}
-.project-card.is-shipped{background:#f8fffb;border-color:#bbf7d0;border-left-color:#16a34a;}
-.pc-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;}
-.pc-icon{width:48px;height:48px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,white);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;}
-.pc-title-wrap{flex:1;min-width:240px;}
-.pc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
-.pc-pill{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#f1f5f9;color:#64748b;}
-.pc-pill.pc-cat{background:color-mix(in srgb,var(--accent) 11%,white);color:var(--accent);}
+.project-card{display:flex;flex-direction:column;gap:9px;text-align:left;background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px 15px 13px 17px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden;scroll-margin-top:86px;}
+.project-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.10);border-color:#cbd5e1;}
+.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.project-card.is-shipped{background:#f8fffb;border-color:#bbf7d0;}
+.project-card.is-shipped::before{background:#16a34a;}
+.proj-card-top{display:flex;align-items:flex-start;gap:11px;}
+.pc-icon{width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,white);display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto;}
+.pc-title-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.pc-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.pc-pill{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#f1f5f9;color:#64748b;line-height:1.4;white-space:nowrap;}
+.pc-pill.pc-cat{background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent);}
+.pc-pill.pc-new{background:#fef3c7;color:#92400e;}
 .pc-pill.diff-Starter{background:#ecfdf5;color:#047857;}
 .pc-pill.diff-Intermediate{background:#fffbeb;color:#b45309;}
 .pc-pill.diff-Advanced{background:#fef2f2;color:#b91c1c;}
-.pc-title{margin:0 0 4px;font-size:19px;line-height:1.25;letter-spacing:-.015em;}
-.pc-tagline{margin:0;font-size:13px;color:#475569;line-height:1.5;max-width:720px;}
-.pc-progress-wrap{flex:0 0 190px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
-.pc-status{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#f1f5f9;color:#64748b;white-space:nowrap;}
+.pc-title{margin:0;font-size:15px;line-height:1.28;letter-spacing:-.01em;font-weight:800;color:#0f172a;}
+.pc-tagline{margin:0;font-size:12.5px;color:#475569;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+.pc-repo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1px;}
+.pc-repo-tag{font-size:11.5px;font-weight:700;color:#64748b;display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pc-repo-tag.pc-repo-new-tag{color:#92400e;}
+.pc-steps-tag{font-size:11px;font-weight:800;color:#94a3b8;white-space:nowrap;}
+.pc-progress{display:flex;align-items:center;gap:9px;}
+.pc-progress .progress-bar{height:6px;}
+.pc-progress .progress-fill{background:var(--accent);}
+.project-card.is-shipped .pc-progress .progress-fill{background:#16a34a;}
+.pc-count{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;}
+.pc-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1px;}
+.pc-status{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#f1f5f9;color:#64748b;white-space:nowrap;}
 .project-card[data-status="progress"] .pc-status{background:#eff6ff;color:#1d4ed8;}
 .project-card[data-status="shipped"] .pc-status{background:#dcfce7;color:#15803d;}
-.pc-progress-wrap .progress-bar{width:100%;height:7px;}
-.pc-progress-wrap .progress-fill{background:var(--accent);}
-.project-card.is-shipped .pc-progress-wrap .progress-fill{background:#16a34a;}
-.pc-count{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
-.pc-why{margin:14px 0 0;background:#f8fafc;border:1px solid #eef2f7;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#475569;line-height:1.55;}
-.pc-why strong{color:#334155;}
-.pc-deliv{font-size:12.5px;color:#475569;line-height:1.5;margin-top:9px;}
-.pc-deliv strong{color:#334155;}
-.pc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.pc-open{font-size:12px;font-weight:800;color:var(--accent);display:inline-flex;align-items:center;gap:4px;}
+.pc-open .arrow{transition:transform .15s;display:inline-block;}
+.project-card:hover .pc-open .arrow{transform:translateX(3px);}
+
+/* project detail */
+#project-detail{max-width:1040px;margin:0 auto;}
+.project-hero{display:flex;gap:16px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 22px 18px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:14px;}
+.project-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);}
+.pd-icon{width:54px;height:54px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,white);display:flex;align-items:center;justify-content:center;font-size:27px;flex:0 0 auto;}
+.pd-main{flex:1;min-width:0;}
+.pd-main h1{margin:5px 0 6px;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.015em;line-height:1.2;}
+.pd-tagline{margin:0 0 12px;font-size:13.5px;color:#475569;max-width:800px;line-height:1.5;}
+.pd-brief{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 13px;}
+.pd-brief-box{background:#f8fafc;border:1px solid #eef2f7;border-radius:11px;padding:9px 12px;font-size:12.5px;color:#475569;line-height:1.52;}
+.pd-brief-box strong{color:#334155;}
+.pd-progress-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px;}
+.pd-progress-row .progress-bar{flex:1;min-width:160px;height:8px;}
+.pd-progress-row .progress-fill{background:var(--accent);}
+.pd-progress-row .pc-status{font-size:11px;padding:3px 9px;}
+.pd-progress-row .pc-count{font-size:12px;}
+.pd-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.pd-actions .btn{padding:7px 13px;font-size:12.5px;flex:0 0 auto;}
+.pd-foot-hint{font-size:11.5px;color:#94a3b8;font-weight:600;margin-left:auto;}
+.pd-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 0;margin-top:12px;border-top:1px solid #f1f5f9;}
 .pc-repo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#1e293b;text-decoration:none;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:5px 9px;}
 .pc-repo:hover{border-color:#c4b5fd;color:#4f46e5;background:#faf5ff;}
+.pc-repo.pc-repo-new{background:#fffbeb;border-color:#fde68a;color:#92400e;}
+.pc-repo.pc-repo-new:hover{border-color:#f59e0b;background:#fef3c7;color:#78350f;}
 .pc-meta-label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-left:2px;}
-.pc-meta .chip{font-size:11.5px;padding:4px 8px;border-left-width:3px;}
-.pc-steps{display:flex;flex-direction:column;gap:12px;margin-top:16px;border-top:1px solid #f1f5f9;padding-top:14px;}
-.pc-phase-title{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:5px;}
-.pc-phase-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
-.pc-phase-items{display:flex;flex-direction:column;gap:4px;}
-.proj-step{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid #eef2f7;border-radius:10px;background:#fff;cursor:pointer;transition:background .12s,border-color .12s;}
+.pd-meta .chip{font-size:11.5px;padding:4px 8px;border-left-width:3px;}
+.pd-steps{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 14px;box-shadow:var(--shadow);}
+.pd-phase{margin-bottom:14px;}
+.pd-phase:last-child{margin-bottom:0;}
+.pd-phase-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:7px;}
+.pd-phase-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;}
+.pd-steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.proj-step{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #eef2f7;border-radius:10px;background:#fff;cursor:pointer;transition:background .12s,border-color .12s;min-width:0;}
 .proj-step:hover{background:#f8fafc;border-color:#e2e8f0;}
 .proj-step input[type=checkbox]{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer;}
 .ps-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.ps-text{font-size:13px;font-weight:600;color:#1e293b;line-height:1.45;}
+.ps-text{font-size:12.5px;font-weight:600;color:#1e293b;line-height:1.45;}
 .ps-detail{font-size:11.5px;color:#94a3b8;line-height:1.45;}
 .proj-step.is-done{background:#f6fef9;border-color:#c8f0d8;}
 .proj-step.is-done .ps-text{color:#15803d;text-decoration:line-through;text-decoration-color:#86efac;}
 .proj-step.is-done .ps-detail{color:#4ade80;text-decoration:line-through;text-decoration-color:#bbf7d0;}
-.pc-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.pd-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;}
 .pc-link{font-size:11.5px;font-weight:700;color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:4px 10px;}
 .pc-link:hover{border-color:#a5b4fc;color:#3730a3;background:#eef2ff;}
-.pc-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;}
-.pc-foot .btn{padding:6px 12px;font-size:12px;}
-.btn-soft{background:#f8fafc;border-color:var(--border);color:#475569;}
-.btn-soft:hover{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;}
-.pc-foot-hint{font-size:11.5px;color:#94a3b8;margin-left:auto;font-weight:600;}
-.ritual-card{margin-top:22px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 22px 18px;box-shadow:var(--shadow);scroll-margin-top:86px;}
-.ritual-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
-.ritual-head h2{margin:0 0 4px;font-size:18px;letter-spacing:-.015em;}
-.ritual-head p{margin:0;font-size:12.5px;color:#64748b;max-width:640px;line-height:1.5;}
-.ritual-progress{flex:0 0 200px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
-.ritual-progress .progress-bar{width:100%;height:7px;}
+.pd-nav{display:flex;gap:10px;margin-top:14px;}
+.pd-nav-btn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 13px;text-align:left;cursor:pointer;font:inherit;color:#475569;box-shadow:var(--shadow);}
+.pd-nav-btn:hover{border-color:#c7d2fe;background:#f8fafc;color:#0f172a;}
+.pd-nav-btn.next{text-align:right;}
+.pd-nav-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;}
+.pd-nav-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* release ritual */
+.ritual-card{margin-top:22px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px 14px;box-shadow:var(--shadow);scroll-margin-top:86px;}
+.ritual-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+.ritual-head h2{margin:0 0 3px;font-size:16px;letter-spacing:-.015em;}
+.ritual-head p{margin:0;font-size:12px;color:#64748b;max-width:660px;line-height:1.45;}
+.ritual-progress{flex:0 0 190px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
+.ritual-progress .progress-bar{width:100%;height:6px;}
 .ritual-progress .progress-fill{background:#16a34a;}
 .ritual-count{font-size:11.5px;font-weight:800;color:var(--muted);}
-.ritual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px 12px;}
-.ritual-item{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #eef2f7;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;color:#1e293b;line-height:1.45;}
+.ritual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:5px 10px;}
+.ritual-item{display:flex;align-items:flex-start;gap:8px;padding:6px 9px;border:1px solid #eef2f7;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;color:#1e293b;line-height:1.42;}
 .ritual-item:hover{background:#f8fafc;}
-.ritual-item input{width:15px;height:15px;margin:2px 0 0;accent-color:#16a34a;flex:0 0 auto;cursor:pointer;}
+.ritual-item input{width:14px;height:14px;margin:2px 0 0;accent-color:#16a34a;flex:0 0 auto;cursor:pointer;}
 .ritual-item.is-done{background:#f0fdf4;border-color:#bbf7d0;}
 .ritual-item.is-done span{color:#15803d;text-decoration:line-through;text-decoration-color:#86efac;}
-.ritual-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.ritual-foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.ritual-foot .btn{padding:6px 12px;font-size:12px;flex:0 0 auto;}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
@@ -505,8 +542,7 @@ h1,h2,h3{font-weight:800}
   .side-bar{display:none;}
   .tl-step{flex-direction:column;gap:6px;}
   .tl-step-label{padding-top:0;flex:0 0 auto;}
-  .pc-progress-wrap{flex:1 1 100%;align-items:center;flex-direction:row;flex-wrap:wrap;gap:10px;}
-  .pc-progress-wrap .progress-bar{flex:1;min-width:120px;width:auto;}
+  .pd-brief{grid-template-columns:1fr;}
   .ritual-progress{flex:1 1 100%;align-items:flex-start;}
 }
 @media (max-width:700px){
@@ -524,9 +560,17 @@ h1,h2,h3{font-weight:800}
   .cat-progress{flex:none;}
   .drawer-head h2{font-size:18px;}
   .projects-hero{padding:22px 18px;border-radius:16px;}
-  .project-card{padding:16px 15px 14px;}
-  .pc-title{font-size:17px;}
-  .pc-foot-hint{margin-left:0;width:100%;}
+  .proj-grid{grid-template-columns:1fr;}
+  .proj-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;width:100%;}
+  .pf-chip{flex:0 0 auto;}
+  .project-card{padding:14px 13px 12px 15px;}
+  .project-hero{padding:16px 15px 14px;flex-wrap:wrap;gap:12px;}
+  .pd-icon{width:44px;height:44px;font-size:22px;}
+  .pd-brief{grid-template-columns:1fr;}
+  .pd-steps-grid{grid-template-columns:1fr;}
+  .pd-steps{padding:13px 12px 12px;}
+  .pd-foot-hint{margin-left:0;width:100%;}
+  .pd-nav{flex-direction:column;}
   .ritual-grid{grid-template-columns:1fr;}
 }
 """
@@ -559,7 +603,7 @@ JS = r"""
     if (savedMode === 'graph' || savedMode === 'list') viewMode = savedMode;
   } catch (e) {}
 
-  var state = { tab: 'roadmap', trackId: null, topicId: null, drawerOpen: false, projectCat: 'all', hideShipped: false };
+  var state = { tab: 'roadmap', trackId: null, topicId: null, drawerOpen: false, projectId: null, projectCat: 'all', hideShipped: false };
   var CAT_URLS = {};
 
   // ---------------------------------------------------------------- helpers
@@ -680,9 +724,12 @@ JS = r"""
       if (card) {
         card.classList.toggle('is-shipped', status === 'shipped');
         card.dataset.status = status;
-        var doneBtn = card.querySelector('[data-project-action="complete"]');
+      }
+      var detail = document.getElementById('project-detail');
+      if (detail && !detail.hidden && state.projectId === p.id) {
+        var doneBtn = detail.querySelector('[data-project-action="complete"]');
         if (doneBtn) doneBtn.disabled = (st.done === st.total);
-        var resetBtn = card.querySelector('[data-project-action="reset"]');
+        var resetBtn = detail.querySelector('[data-project-action="reset"]');
         if (resetBtn) resetBtn.disabled = (st.done === 0);
       }
     });
@@ -798,9 +845,48 @@ JS = r"""
   }
 
   // ---------------------------------------------------------------- projects
+  function projectRepoLinkHtml(p) {
+    var r = p.repo || {};
+    if (r.new) {
+      var href = 'https://github.com/new?name=' + encodeURIComponent(r.name);
+      return '<a class="pc-repo pc-repo-new" href="' + esc(href) + '" target="_blank" rel="noopener" title="Create this as a new GitHub repo with the name pre-filled">\uff0b New repo \u00b7 ' + esc(r.name) + ' \u2197</a>';
+    }
+    return '<a class="pc-repo" href="' + esc(r.url) + '" target="_blank" rel="noopener">\u2325 Repo \u00b7 ' + esc(r.name) + ' \u2197</a>';
+  }
+
   function projectCardHtml(p) {
-    var cat = PROJECT_CATS[p.cat] || { name: p.cat, color: p.color || '#6366f1' };
+    var cat = PROJECT_CATS[p.cat] || { name: p.cat, icon: '\ud83d\udcc1', color: p.color || '#6366f1' };
     var color = p.color || cat.color || '#6366f1';
+    var isNew = !!(p.repo && p.repo.new);
+    return '<button class="project-card" id="project-' + p.id + '" data-open-project="' + p.id + '" data-project-cat="' + p.cat + '" data-status="idle" style="--accent:' + color + '">' +
+      '<div class="proj-card-top">' +
+        '<span class="pc-icon">' + esc(p.icon) + '</span>' +
+        '<div class="pc-title-wrap">' +
+          '<div class="pc-pills">' +
+            '<span class="pc-pill pc-cat">' + esc(cat.icon) + ' ' + esc(cat.name) + '</span>' +
+            (isNew ? '<span class="pc-pill pc-new">New repo</span>' : '') +
+            '<span class="pc-pill diff-' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' +
+            '<span class="pc-pill">' + esc(p.effort) + '</span>' +
+          '</div>' +
+          '<span class="pc-title">' + esc(p.title) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<p class="pc-tagline">' + esc(p.tagline) + '</p>' +
+      '<div class="pc-repo-row">' +
+        '<span class="pc-repo-tag' + (isNew ? ' pc-repo-new-tag' : '') + '">' + (isNew ? '\uff0b new repo \u00b7 ' : '\u2325 ') + esc(p.repo.name) + '</span>' +
+        '<span class="pc-steps-tag">' + p.steps.length + ' steps</span>' +
+      '</div>' +
+      '<div class="pc-progress"><div class="progress-bar"><span class="progress-fill" data-project-fill="' + p.id + '"></span></div>' +
+        '<span class="pc-count" data-project-count="' + p.id + '">0 / ' + p.steps.length + '</span></div>' +
+      '<div class="pc-card-foot"><span class="pc-status" data-project-status="' + p.id + '">Not started</span>' +
+        '<span class="pc-open">Open project <span class="arrow">\u2192</span></span></div>' +
+      '</button>';
+  }
+
+  function projectDetailHtml(p) {
+    var cat = PROJECT_CATS[p.cat] || { name: p.cat, icon: '\ud83d\udcc1', color: p.color || '#6366f1' };
+    var color = p.color || cat.color || '#6366f1';
+    var isNew = !!(p.repo && p.repo.new);
     var groups = [];
     p.steps.forEach(function (step, idx) {
       var phase = step.phase || 'Steps';
@@ -810,7 +896,7 @@ JS = r"""
       g.items.push({ step: step, idx: idx });
     });
     var stepsHtml = groups.map(function (g) {
-      return '<div class="pc-phase"><div class="pc-phase-title">' + esc(g.phase) + '</div><div class="pc-phase-items">' +
+      return '<div class="pd-phase"><div class="pd-phase-title">' + esc(g.phase) + '</div><div class="pd-steps-grid">' +
         g.items.map(function (it) {
           var key = 'project_' + p.id + '_' + it.idx;
           return '<label class="proj-step" data-key="' + key + '">' +
@@ -825,38 +911,52 @@ JS = r"""
     var linksHtml = (p.links || []).map(function (l) {
       return '<a class="pc-link" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' \u2197</a>';
     }).join('');
-    return '<article class="project-card" id="project-' + p.id + '" data-project-id="' + p.id + '" data-project-cat="' + p.cat + '" data-status="idle" style="--accent:' + color + '">' +
-      '<div class="pc-head">' +
-        '<span class="pc-icon">' + esc(p.icon) + '</span>' +
-        '<div class="pc-title-wrap">' +
+    var idx = DATA.projects.findIndex(function (x) { return x.id === p.id; });
+    var prev = idx > 0 ? DATA.projects[idx - 1] : null;
+    var next = idx >= 0 && idx < DATA.projects.length - 1 ? DATA.projects[idx + 1] : null;
+    var navHtml = '<div class="pd-nav">' +
+      (prev
+        ? '<button class="pd-nav-btn prev" data-open-project="' + prev.id + '"><span class="pd-nav-label">\u2190 Previous project</span><span class="pd-nav-title">' + esc(prev.title) + '</span></button>'
+        : '<span style="flex:1"></span>') +
+      (next
+        ? '<button class="pd-nav-btn next" data-open-project="' + next.id + '"><span class="pd-nav-label">Next project \u2192</span><span class="pd-nav-title">' + esc(next.title) + '</span></button>'
+        : '<span style="flex:1"></span>') +
+      '</div>';
+    return '<button class="back-link" data-action="projects-overview">\u2190 All projects</button>' +
+      '<div class="project-hero" style="--accent:' + color + '">' +
+        '<div class="pd-icon">' + esc(p.icon) + '</div>' +
+        '<div class="pd-main">' +
           '<div class="pc-pills">' +
-            '<span class="pc-pill pc-cat">' + esc(cat.name) + '</span>' +
+            '<span class="pc-pill pc-cat">' + esc(cat.icon) + ' ' + esc(cat.name) + '</span>' +
+            (isNew ? '<span class="pc-pill pc-new">New repo</span>' : '<span class="pc-pill">Extends existing repo</span>') +
             '<span class="pc-pill diff-' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' +
             '<span class="pc-pill">' + esc(p.effort) + '</span>' +
           '</div>' +
-          '<h2 class="pc-title">' + esc(p.title) + '</h2>' +
-          '<p class="pc-tagline">' + esc(p.tagline) + '</p>' +
+          '<h1>' + esc(p.title) + '</h1>' +
+          '<p class="pd-tagline">' + esc(p.tagline) + '</p>' +
+          '<div class="pd-brief">' +
+            '<div class="pd-brief-box"><strong>Why it matters:</strong> ' + esc(p.why) + '</div>' +
+            '<div class="pd-brief-box"><strong>Deliverable:</strong> ' + esc(p.deliverable) + '</div>' +
+          '</div>' +
+          '<div class="pd-progress-row">' +
+            '<span class="pc-status" data-project-status="' + p.id + '">Not started</span>' +
+            '<div class="progress-bar"><span class="progress-fill" data-project-fill="' + p.id + '"></span></div>' +
+            '<span class="pc-count" data-project-count="' + p.id + '">0 / ' + p.steps.length + ' steps</span>' +
+          '</div>' +
+          '<div class="pd-actions">' +
+            '<button class="btn btn-primary" data-project-action="complete" data-project-id="' + p.id + '">Mark all done</button>' +
+            '<button class="btn btn-soft" data-project-action="reset" data-project-id="' + p.id + '">Reset</button>' +
+            '<span class="pd-foot-hint">Saves automatically in this browser</span>' +
+          '</div>' +
+          '<div class="pd-meta">' + projectRepoLinkHtml(p) +
+            (topicsHtml ? '<span class="pc-meta-label">Roadmap</span>' + topicsHtml : '') +
+          '</div>' +
         '</div>' +
-        '<div class="pc-progress-wrap">' +
-          '<span class="pc-status" data-project-status="' + p.id + '">Not started</span>' +
-          '<div class="progress-bar"><span class="progress-fill" data-project-fill="' + p.id + '"></span></div>' +
-          '<span class="pc-count" data-project-count="' + p.id + '">0 / ' + p.steps.length + ' steps</span>' +
-        '</div>' +
       '</div>' +
-      '<div class="pc-why"><strong>Why it matters:</strong> ' + esc(p.why) + '</div>' +
-      '<div class="pc-deliv"><strong>Deliverable:</strong> ' + esc(p.deliverable) + '</div>' +
-      '<div class="pc-meta">' +
-        '<a class="pc-repo" href="' + esc(p.repo.url) + '" target="_blank" rel="noopener">\u2325 ' + esc(p.repo.name) + ' \u2197</a>' +
-        (topicsHtml ? '<span class="pc-meta-label">Roadmap</span>' + topicsHtml : '') +
+      '<div class="pd-steps" style="--accent:' + color + '">' + stepsHtml +
+        (linksHtml ? '<div class="pd-links"><span class="pc-meta-label">Starter links</span>' + linksHtml + '</div>' : '') +
       '</div>' +
-      '<div class="pc-steps">' + stepsHtml + '</div>' +
-      (linksHtml ? '<div class="pc-links"><span class="pc-meta-label">Starter links</span>' + linksHtml + '</div>' : '') +
-      '<div class="pc-foot">' +
-        '<button class="btn btn-primary" data-project-action="complete" data-project-id="' + p.id + '">Mark all done</button>' +
-        '<button class="btn btn-soft" data-project-action="reset" data-project-id="' + p.id + '">Reset</button>' +
-        '<span class="pc-foot-hint">Saves automatically in this browser</span>' +
-      '</div>' +
-    '</article>';
+      navHtml;
   }
 
   function applyProjectFilters() {
@@ -880,11 +980,34 @@ JS = r"""
     if (empty) empty.hidden = visible !== 0;
   }
 
+  function showProject(pid) {
+    var ov = document.getElementById('projects-overview');
+    var det = document.getElementById('project-detail');
+    if (!ov || !det) return;
+    var p = pid ? PROJECTS[pid] : null;
+    if (p) {
+      state.projectId = p.id;
+      det.innerHTML = projectDetailHtml(p);
+      ov.hidden = true;
+      det.hidden = false;
+      updateAllProgress();
+    } else {
+      state.projectId = null;
+      det.hidden = true;
+      det.innerHTML = '';
+      ov.hidden = false;
+      updateProjectProgress();
+    }
+  }
+
   function renderProjects() {
     var wrap = document.getElementById('projects-wrap');
     if (!wrap) return;
-    var totalSteps = 0;
-    DATA.projects.forEach(function (p) { totalSteps += p.steps.length; });
+    var totalSteps = 0, newRepos = 0;
+    DATA.projects.forEach(function (p) {
+      totalSteps += p.steps.length;
+      if (p.repo && p.repo.new) newRepos++;
+    });
     var catCounts = { all: DATA.projects.length };
     DATA.projects.forEach(function (p) { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
     var filterBtns = '<button class="pf-chip active" data-proj-cat="all">All <span class="pf-count">' + DATA.projects.length + '</span></button>' +
@@ -900,7 +1023,7 @@ JS = r"""
       ritualHtml = '<article class="ritual-card" id="release-ritual">' +
         '<div class="ritual-head">' +
           '<div><h2>Release ritual \u2014 every project ships with these</h2>' +
-          '<p>The difference between a repo and a portfolio piece. Use this checklist for every model, dataset or Space you publish.</p></div>' +
+          '<p>The difference between a repo and a portfolio piece. Use this checklist for every model, dataset, kernel or Space you publish.</p></div>' +
           '<div class="ritual-progress"><span class="ritual-count" data-ritual-count>0 / ' + ritual.length + ' checks</span>' +
           '<div class="progress-bar"><span class="progress-fill" data-ritual-fill></span></div></div>' +
         '</div>' +
@@ -917,26 +1040,32 @@ JS = r"""
       '</article>';
     }
     wrap.innerHTML =
-      '<div class="projects-hero">' +
-        '<div class="ph-eyebrow">Portfolio Tracker \u00b7 Open-Source AI 2026</div>' +
-        '<h1>Ship real AI engineering projects</h1>' +
-        '<p class="ph-sub">Seven build-in-public projects wired to your GitHub repos and the open-source AI landscape: derivatives + quantization, datasets + evals, demos (Spaces), agents/harnesses and inference. Tick steps as you ship \u2014 progress is saved in this browser.</p>' +
-        '<div class="ph-stats">' +
-          '<div class="ph-stat"><strong data-proj-stat="projects">0</strong><span>projects</span></div>' +
-          '<div class="ph-stat"><strong data-proj-stat="shipped">0</strong><span>shipped</span></div>' +
-          '<div class="ph-stat"><strong><span data-proj-stat="done">0</span> / <span data-proj-stat="total">' + totalSteps + '</span></strong><span>build steps done</span></div>' +
-          '<div class="ph-stat"><strong>' + ritual.length + '</strong><span>release checks</span></div>' +
+      '<div id="projects-overview">' +
+        '<div class="projects-hero">' +
+          '<div class="ph-eyebrow">Portfolio Tracker \u00b7 Open-Source AI 2026</div>' +
+          '<h1>Ship a proper AI engineer portfolio</h1>' +
+          '<p class="ph-sub">' + DATA.projects.length + ' build-in-public projects across the 2026 frontier \u2014 LLM derivatives and diffusion LMs, evals and memory, agents/MCP/harnesses, kernels, generative media, robotics/VLA, world models, speech, AI for science, geospatial, interpretability, safety and sovereign models. ' +
+          newRepos + ' start brand-new repos; ' + (DATA.projects.length - newRepos) + ' extend your existing GitHub repos. Pick a card to open its steps \u2014 progress is saved in this browser.</p>' +
+          '<div class="ph-stats">' +
+            '<div class="ph-stat"><strong data-proj-stat="projects">0</strong><span>projects</span></div>' +
+            '<div class="ph-stat"><strong data-proj-stat="new">' + newRepos + '</strong><span>new repos</span></div>' +
+            '<div class="ph-stat"><strong data-proj-stat="shipped">0</strong><span>shipped</span></div>' +
+            '<div class="ph-stat"><strong><span data-proj-stat="done">0</span> / <span data-proj-stat="total">' + totalSteps + '</span></strong><span>build steps done</span></div>' +
+            '<div class="ph-stat"><strong>' + ritual.length + '</strong><span>release checks</span></div>' +
+          '</div>' +
         '</div>' +
+        '<div class="overview-head"><h2>Pick a project to ship</h2><span>New repo means start fresh; otherwise you extend an existing Sanket repo. Click any card for phases, repo, roadmap topics and starter links.</span></div>' +
+        '<div class="projects-toolbar">' +
+          '<div class="proj-filters" role="group" aria-label="Filter projects by category">' + filterBtns + '</div>' +
+          '<label class="proj-toggle"><input type="checkbox" id="proj-hide-shipped"> Hide shipped</label>' +
+        '</div>' +
+        '<div class="proj-grid">' + cardsHtml + '</div>' +
+        '<div class="proj-empty" id="proj-empty" hidden>No projects match this filter \u2014 nice work shipping everything here.</div>' +
+        ritualHtml +
+        '<div class="overview-foot">Tip: project progress is separate from bookmark reading progress; related topic chips open the matching topic in the ' +
+        '<button class="link-btn" data-tab="roadmap">Roadmap</button>.</div>' +
       '</div>' +
-      '<div class="projects-toolbar">' +
-        '<div class="proj-filters" role="group" aria-label="Filter projects by category">' + filterBtns + '</div>' +
-        '<label class="proj-toggle"><input type="checkbox" id="proj-hide-shipped"> Hide shipped</label>' +
-      '</div>' +
-      '<div class="proj-list">' + cardsHtml + '</div>' +
-      '<div class="proj-empty" id="proj-empty" hidden>No projects match this filter \u2014 nice work shipping everything here.</div>' +
-      ritualHtml +
-      '<div class="overview-foot">Tip: project progress is separate from bookmark reading progress; related topic chips open the matching topic in the ' +
-      '<button class="link-btn" data-tab="roadmap">Roadmap</button>.</div>';
+      '<div id="project-detail" hidden></div>';
     var hideCb = document.getElementById('proj-hide-shipped');
     if (hideCb) hideCb.checked = state.hideShipped;
   }
@@ -1300,14 +1429,9 @@ JS = r"""
       }
     } else if (r.tab === 'projects') {
       closeDrawerDom();
-      if (r.projectId) {
-        setTimeout(function () {
-          var el = document.getElementById('project-' + r.projectId);
-          if (el) el.scrollIntoView({ behavior: prevTab === 'projects' ? 'smooth' : 'auto', block: 'start' });
-        }, 0);
-      } else {
-        window.scrollTo(0, 0);
-      }
+      var wantPid = r.projectId || null;
+      if (wantPid !== state.projectId) showProject(wantPid);
+      window.scrollTo(0, 0);
     } else {
       closeDrawerDom();
       if (r.anchor) {
@@ -1365,6 +1489,11 @@ JS = r"""
       }
       return;
     }
+
+    if (t.closest('[data-action="projects-overview"]')) { go('#projects'); return; }
+
+    var projBtn = t.closest('[data-open-project]');
+    if (projBtn) { go('#projects/' + projBtn.dataset.openProject); return; }
 
     var topicBtn = t.closest('[data-open-topic]');
     if (topicBtn && !topicBtn.disabled) {

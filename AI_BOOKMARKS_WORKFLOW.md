@@ -37,11 +37,17 @@ PYTHON="/Library/Developer/CommandLineTools/usr/bin/python3"
    prerequisites (`deps` same track, `needs` cross track), regex matchers and
    curated starter resources. `roadmap.py` maps every bookmark to one or more
    topics (category hints + regex; category fallback if no regex matches).
-5. **Projects tracker** — `projects_data.py` defines 7 portfolio projects mapped
-   to existing GitHub repos (`llm-finetuning-platform`, `enterprise-rag-system`,
-   `autonomous-llm-agents`, `ai-gateway-microservices`,
-   `llm-engineering-fundamentals`) plus a release ritual. Each project has phased
-   checkable steps, roadmap topic links, starter links and embedded JSON.
+5. **Projects tracker** — `projects_data.py` defines 22 build-in-public portfolio
+   projects across 11 categories (models & derivatives, datasets & evals, agents/MCP
+   & RL, serving & infra, multimodal & media, robotics & world models, speech &
+   audio, AI for science & geospatial, safety & interpretability, multilingual &
+   sovereign, demos & content) plus a release ritual. 7 extend existing GitHub
+   repos (`llm-finetuning-platform`, `enterprise-rag-system`,
+   `autonomous-llm-agents`, `ai-gateway-microservices`, `mini-inference-engine`,
+   `llm-engineering-fundamentals`); 15 start brand-new repos (`repo.new = True`,
+   linking to GitHub's new-repo page with the name pre-filled). Each project has
+   phased checkable steps (8 or 10), roadmap topic links, starter links and
+   embedded JSON.
 6. **Site generation** — `track_bookmarks.py` embeds the roadmap JSON, projects
    JSON + checklist into a single self-contained `index-with-checkboxes.html`.
    Progress is stored under the existing keys `bookmark_<url>` and
@@ -137,7 +143,7 @@ crontab /tmp/cron_new.txt
 | `arxiv_titles.py` | arXiv ID -> canonical paper title map |
 | `roadmap_data.py` | Curriculum: `TRACKS` (10), `TOPICS` (52) with `deps`/`needs`/`match`/`starters`, category hints & fallbacks |
 | `roadmap.py` | Matches bookmarks to topics; builds JSON model; `--report` coverage CLI |
-| `projects_data.py` | Portfolio projects tracker: 7 projects, 70 checkable steps, categories, release ritual |
+| `projects_data.py` | Portfolio projects tracker: 22 projects, 11 categories, 190 checkable steps, release ritual |
 | `track_bookmarks.py` | Generates `index-with-checkboxes.html` (Roadmap + Projects + Checklist tabs) |
 | `sync_bookmarks.py` | Generates plain `index.html` |
 | `index.html` | Deployed plain bookmark list |
@@ -177,10 +183,15 @@ curated starter resources):
   "Unlocks" chips, your matched bookmarks (checkbox, priority select, category,
   NEW), gap callout when 0 bookmarks, curated starter resources, "Mark all read"
   / "Reset", prev/next topic, Esc or backdrop click to close.
-- **Projects tab**: project cards with category/status filters, "Hide shipped"
-  toggle, phased step checkboxes (`project_<id>_<index>`), per-project progress and
-  status (Not started / In progress / Shipped), roadmap topic chips, repo and
-  starter links, Mark all done / Reset, and a shared 8-point release ritual
+- **Projects tab**: compact overview (hero stats, category filter chips with
+  counts, "Hide shipped" toggle, responsive grid of clickable project cards with
+  category/difficulty/effort pills, repo tag, progress bar and status). Clicking
+  a card opens a detail view (`#projects/<project-id>`): back link, "Why it
+  matters" / "Deliverable", repo link (existing repo or "+ New repo" pre-filled
+  GitHub create link), roadmap topic chips (open the matching topic drawer),
+  phased step checkboxes in a 2-column grid (`project_<id>_<index>`), per-project
+  progress and status (Not started / In progress / Shipped), starter links, prev /
+  next project, Mark all done / Reset, and a shared 8-point release ritual
   (`project_ritual_<index>`). Deep links: `#projects`, `#projects/<project-id>`.
 - **Routing**: `#roadmap`, `#roadmap/<track-id>`, `#roadmap/<track-id>/<topic-id>`,
   `#projects`, `#projects/<project-id>`, `#checklist`, and legacy checklist anchors
