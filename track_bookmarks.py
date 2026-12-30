@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Generates index-with-checkboxes.html: an AI learning roadmap (roadmap.sh-style
-graph + topic drawer) plus the classic bookmark checklist, sharing progress
-state in localStorage (bookmark_<url> and priority_<url>).
+graph + topic drawer), a GitHub/HF project portfolio tracker and the classic
+bookmark checklist, sharing progress state in localStorage (bookmark_<url>,
+priority_<url>, project_<project-id>_<step-index> and project_ritual_<index>).
 
 Data comes from bookmark_store.load_bookmarks() (union of Chrome's Bookmarks
 and AccountBookmarks AI folders) and roadmap.build_roadmap().
@@ -21,6 +22,7 @@ import sys
 from datetime import datetime
 
 import bookmark_store
+import projects_data
 import roadmap as roadmap_mod
 
 OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index-with-checkboxes.html")
@@ -55,6 +57,9 @@ def build_embedded_data(roadmap):
             }
             for u, b in roadmap["bookmarks"].items()
         },
+        "projects": projects_data.PROJECTS,
+        "projectCategories": projects_data.PROJECT_CATEGORIES,
+        "releaseRitual": projects_data.RELEASE_RITUAL,
     }
 
 
@@ -398,6 +403,96 @@ h1,h2,h3{font-weight:800}
 .niche a{display:inline-block;font-size:12px;font-weight:700;color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:5px 11px;}
 .niche a:hover{border-color:#a5b4fc;color:#3730a3;background:#eef2ff;}
 
+/* ---------- projects tab ---------- */
+#view-projects{padding-top:26px;}
+#projects-wrap{max-width:1120px;margin:0 auto;}
+.projects-hero{background:linear-gradient(135deg,#faf5ff 0%,#fdf2f8 48%,#fff7ed 100%);border:1px solid #f3e8ff;border-radius:22px;padding:32px 36px;margin-bottom:22px;}
+.ph-eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7e22ce;background:#fff;border:1px solid #e9d5ff;padding:4px 11px;border-radius:99px;margin-bottom:12px;}
+.projects-hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px;max-width:820px;}
+.ph-sub{font-size:15.5px;color:#475569;max-width:820px;margin:0 0 22px;}
+.ph-stats{display:flex;flex-wrap:wrap;gap:10px;}
+.ph-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;min-width:112px;}
+.ph-stat strong{font-size:22px;line-height:1.15;}
+.ph-stat span{font-size:12px;color:var(--muted);font-weight:600;}
+.projects-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.proj-filters{display:flex;flex-wrap:wrap;gap:7px;}
+.pf-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit;}
+.pf-chip:hover{border-color:#c4b5fd;color:#1e293b;}
+.pf-chip.active{background:#0f172a;border-color:#0f172a;color:#fff;}
+.pf-count{font-size:10.5px;background:#f1f5f9;color:#64748b;border-radius:99px;padding:1px 6px;font-weight:800;}
+.pf-chip.active .pf-count{background:rgba(255,255,255,.18);color:#fff;}
+.proj-toggle{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap;}
+.proj-toggle input{width:15px;height:15px;accent-color:#4f46e5;cursor:pointer;}
+.proj-list{display:flex;flex-direction:column;gap:18px;}
+.proj-hidden{display:none !important;}
+.proj-empty{margin:6px 0 4px;padding:28px 18px;text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13.5px;font-weight:600;}
+.project-card{background:#fff;border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:18px;padding:20px 22px 18px;box-shadow:var(--shadow);scroll-margin-top:86px;transition:box-shadow .15s,border-color .15s;}
+.project-card.is-shipped{background:#f8fffb;border-color:#bbf7d0;border-left-color:#16a34a;}
+.pc-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;}
+.pc-icon{width:48px;height:48px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,white);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto;}
+.pc-title-wrap{flex:1;min-width:240px;}
+.pc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+.pc-pill{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#f1f5f9;color:#64748b;}
+.pc-pill.pc-cat{background:color-mix(in srgb,var(--accent) 11%,white);color:var(--accent);}
+.pc-pill.diff-Starter{background:#ecfdf5;color:#047857;}
+.pc-pill.diff-Intermediate{background:#fffbeb;color:#b45309;}
+.pc-pill.diff-Advanced{background:#fef2f2;color:#b91c1c;}
+.pc-title{margin:0 0 4px;font-size:19px;line-height:1.25;letter-spacing:-.015em;}
+.pc-tagline{margin:0;font-size:13px;color:#475569;line-height:1.5;max-width:720px;}
+.pc-progress-wrap{flex:0 0 190px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+.pc-status{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#f1f5f9;color:#64748b;white-space:nowrap;}
+.project-card[data-status="progress"] .pc-status{background:#eff6ff;color:#1d4ed8;}
+.project-card[data-status="shipped"] .pc-status{background:#dcfce7;color:#15803d;}
+.pc-progress-wrap .progress-bar{width:100%;height:7px;}
+.pc-progress-wrap .progress-fill{background:var(--accent);}
+.project-card.is-shipped .pc-progress-wrap .progress-fill{background:#16a34a;}
+.pc-count{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
+.pc-why{margin:14px 0 0;background:#f8fafc;border:1px solid #eef2f7;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#475569;line-height:1.55;}
+.pc-why strong{color:#334155;}
+.pc-deliv{font-size:12.5px;color:#475569;line-height:1.5;margin-top:9px;}
+.pc-deliv strong{color:#334155;}
+.pc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.pc-repo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#1e293b;text-decoration:none;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:5px 9px;}
+.pc-repo:hover{border-color:#c4b5fd;color:#4f46e5;background:#faf5ff;}
+.pc-meta-label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-left:2px;}
+.pc-meta .chip{font-size:11.5px;padding:4px 8px;border-left-width:3px;}
+.pc-steps{display:flex;flex-direction:column;gap:12px;margin-top:16px;border-top:1px solid #f1f5f9;padding-top:14px;}
+.pc-phase-title{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:5px;}
+.pc-phase-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+.pc-phase-items{display:flex;flex-direction:column;gap:4px;}
+.proj-step{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid #eef2f7;border-radius:10px;background:#fff;cursor:pointer;transition:background .12s,border-color .12s;}
+.proj-step:hover{background:#f8fafc;border-color:#e2e8f0;}
+.proj-step input[type=checkbox]{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer;}
+.ps-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ps-text{font-size:13px;font-weight:600;color:#1e293b;line-height:1.45;}
+.ps-detail{font-size:11.5px;color:#94a3b8;line-height:1.45;}
+.proj-step.is-done{background:#f6fef9;border-color:#c8f0d8;}
+.proj-step.is-done .ps-text{color:#15803d;text-decoration:line-through;text-decoration-color:#86efac;}
+.proj-step.is-done .ps-detail{color:#4ade80;text-decoration:line-through;text-decoration-color:#bbf7d0;}
+.pc-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.pc-link{font-size:11.5px;font-weight:700;color:#475569;text-decoration:none;background:#f8fafc;border:1px solid var(--border);border-radius:99px;padding:4px 10px;}
+.pc-link:hover{border-color:#a5b4fc;color:#3730a3;background:#eef2ff;}
+.pc-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;}
+.pc-foot .btn{padding:6px 12px;font-size:12px;}
+.btn-soft{background:#f8fafc;border-color:var(--border);color:#475569;}
+.btn-soft:hover{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;}
+.pc-foot-hint{font-size:11.5px;color:#94a3b8;margin-left:auto;font-weight:600;}
+.ritual-card{margin-top:22px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 22px 18px;box-shadow:var(--shadow);scroll-margin-top:86px;}
+.ritual-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+.ritual-head h2{margin:0 0 4px;font-size:18px;letter-spacing:-.015em;}
+.ritual-head p{margin:0;font-size:12.5px;color:#64748b;max-width:640px;line-height:1.5;}
+.ritual-progress{flex:0 0 200px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+.ritual-progress .progress-bar{width:100%;height:7px;}
+.ritual-progress .progress-fill{background:#16a34a;}
+.ritual-count{font-size:11.5px;font-weight:800;color:var(--muted);}
+.ritual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px 12px;}
+.ritual-item{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #eef2f7;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;color:#1e293b;line-height:1.45;}
+.ritual-item:hover{background:#f8fafc;}
+.ritual-item input{width:15px;height:15px;margin:2px 0 0;accent-color:#16a34a;flex:0 0 auto;cursor:pointer;}
+.ritual-item.is-done{background:#f0fdf4;border-color:#bbf7d0;}
+.ritual-item.is-done span{color:#15803d;text-decoration:line-through;text-decoration-color:#86efac;}
+.ritual-foot{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   #roadmap-track{flex-direction:column;}
@@ -410,6 +505,9 @@ h1,h2,h3{font-weight:800}
   .side-bar{display:none;}
   .tl-step{flex-direction:column;gap:6px;}
   .tl-step-label{padding-top:0;flex:0 0 auto;}
+  .pc-progress-wrap{flex:1 1 100%;align-items:center;flex-direction:row;flex-wrap:wrap;gap:10px;}
+  .pc-progress-wrap .progress-bar{flex:1;min-width:120px;width:auto;}
+  .ritual-progress{flex:1 1 100%;align-items:flex-start;}
 }
 @media (max-width:700px){
   .topbar{padding:9px 12px;gap:10px;flex-wrap:wrap;}
@@ -425,6 +523,11 @@ h1,h2,h3{font-weight:800}
   .cat-head{flex-direction:column;align-items:stretch;gap:8px;}
   .cat-progress{flex:none;}
   .drawer-head h2{font-size:18px;}
+  .projects-hero{padding:22px 18px;border-radius:16px;}
+  .project-card{padding:16px 15px 14px;}
+  .pc-title{font-size:17px;}
+  .pc-foot-hint{margin-left:0;width:100%;}
+  .ritual-grid{grid-template-columns:1fr;}
 }
 """
 
@@ -442,6 +545,11 @@ JS = r"""
     TRACK_TOPICS[tr.id] = DATA.topics.filter(function (t) { return t.track === tr.id; });
   });
 
+  var PROJECTS = {};
+  var PROJECT_CATS = {};
+  (DATA.projects || []).forEach(function (p) { PROJECTS[p.id] = p; });
+  (DATA.projectCategories || []).forEach(function (c) { PROJECT_CATS[c.id] = c; });
+
   var DONE_PREFIX = 'bookmark_';
   var PRIO_PREFIX = 'priority_';
   var DEFAULT_VIEW = window.innerWidth < 760 ? 'list' : 'graph';
@@ -451,7 +559,7 @@ JS = r"""
     if (savedMode === 'graph' || savedMode === 'list') viewMode = savedMode;
   } catch (e) {}
 
-  var state = { tab: 'roadmap', trackId: null, topicId: null, drawerOpen: false };
+  var state = { tab: 'roadmap', trackId: null, topicId: null, drawerOpen: false, projectCat: 'all', hideShipped: false };
   var CAT_URLS = {};
 
   // ---------------------------------------------------------------- helpers
@@ -471,6 +579,22 @@ JS = r"""
   }
   function writePrio(url, val) {
     try { localStorage.setItem(PRIO_PREFIX + url, val); } catch (e) {}
+  }
+  function projectStepDone(key) {
+    try { return localStorage.getItem(key) === 'true'; } catch (e) { return false; }
+  }
+  function writeProjectStep(key, val) {
+    try { localStorage.setItem(key, val ? 'true' : 'false'); } catch (e) {}
+  }
+  function projectStats(p) {
+    var d = 0;
+    p.steps.forEach(function (_, i) { if (projectStepDone('project_' + p.id + '_' + i)) d++; });
+    return { done: d, total: p.steps.length, pct: p.steps.length ? Math.round(d * 100 / p.steps.length) : 0 };
+  }
+  function projectStatusFor(st) {
+    if (!st.total || st.done === 0) return 'idle';
+    if (st.done === st.total) return 'shipped';
+    return 'progress';
   }
   function uniqueUrls(topics) {
     var s = new Set();
@@ -535,6 +659,61 @@ JS = r"""
     });
 
     if (state.drawerOpen && state.topicId) updateDrawerProgress();
+    updateProjectProgress();
+  }
+
+  function updateProjectProgress() {
+    if (!DATA.projects) return;
+    var totalTasks = 0, doneTasks = 0, shipped = 0;
+    DATA.projects.forEach(function (p) {
+      var st = projectStats(p);
+      totalTasks += st.total;
+      doneTasks += st.done;
+      var status = projectStatusFor(st);
+      if (status === 'shipped') shipped++;
+      byAttr('data-project-fill', p.id).forEach(function (el) { el.style.width = st.pct + '%'; });
+      byAttr('data-project-count', p.id).forEach(function (el) { el.textContent = st.done + ' / ' + st.total + ' steps'; });
+      byAttr('data-project-status', p.id).forEach(function (el) {
+        el.textContent = status === 'shipped' ? 'Shipped \u2713' : status === 'progress' ? 'In progress' : 'Not started';
+      });
+      var card = document.getElementById('project-' + p.id);
+      if (card) {
+        card.classList.toggle('is-shipped', status === 'shipped');
+        card.dataset.status = status;
+        var doneBtn = card.querySelector('[data-project-action="complete"]');
+        if (doneBtn) doneBtn.disabled = (st.done === st.total);
+        var resetBtn = card.querySelector('[data-project-action="reset"]');
+        if (resetBtn) resetBtn.disabled = (st.done === 0);
+      }
+    });
+    byAttr('data-proj-stat', 'done').forEach(function (el) { el.textContent = doneTasks; });
+    byAttr('data-proj-stat', 'total').forEach(function (el) { el.textContent = totalTasks; });
+    byAttr('data-proj-stat', 'shipped').forEach(function (el) { el.textContent = shipped; });
+    byAttr('data-proj-stat', 'projects').forEach(function (el) { el.textContent = DATA.projects.length; });
+
+    document.querySelectorAll('.proj-step, .ritual-item').forEach(function (el) {
+      var key = el.dataset.key;
+      var done = projectStepDone(key);
+      el.classList.toggle('is-done', done);
+      var cb = el.querySelector('input.project-check');
+      if (cb) cb.checked = done;
+    });
+
+    var ritual = DATA.releaseRitual || [];
+    var rDone = 0;
+    ritual.forEach(function (_, i) { if (projectStepDone('project_ritual_' + i)) rDone++; });
+    document.querySelectorAll('[data-ritual-fill]').forEach(function (el) {
+      el.style.width = (ritual.length ? Math.round(rDone * 100 / ritual.length) : 0) + '%';
+    });
+    document.querySelectorAll('[data-ritual-count]').forEach(function (el) {
+      el.textContent = rDone + ' / ' + ritual.length + ' checks';
+    });
+    var rComplete = document.querySelector('[data-project-action="ritual-complete"]');
+    if (rComplete) rComplete.disabled = rDone === ritual.length;
+    var rReset = document.querySelector('[data-project-action="ritual-reset"]');
+    if (rReset) rReset.disabled = rDone === 0;
+
+    applyProjectFilters();
   }
 
   function updateDrawerProgress() {
@@ -614,7 +793,152 @@ JS = r"""
       '<div class="overview-head"><h2>Choose a track</h2><span>Follow the graph left to right \u2014 arrows show prerequisites. Switch to list view anytime.</span></div>' +
       '<div class="track-grid">' + DATA.tracks.map(trackCardHtml).join('') + '</div>' +
       '<div class="overview-foot">Tip: your progress, priorities and checks are shared with the ' +
-      '<button class="link-btn" data-tab="checklist">Checklist</button> tab and saved in this browser.</div>';
+      '<button class="link-btn" data-tab="checklist">Checklist</button> tab; the ' +
+      '<button class="link-btn" data-tab="projects">Projects</button> tab tracks your build-in-public portfolio. Everything is saved in this browser.</div>';
+  }
+
+  // ---------------------------------------------------------------- projects
+  function projectCardHtml(p) {
+    var cat = PROJECT_CATS[p.cat] || { name: p.cat, color: p.color || '#6366f1' };
+    var color = p.color || cat.color || '#6366f1';
+    var groups = [];
+    p.steps.forEach(function (step, idx) {
+      var phase = step.phase || 'Steps';
+      var g = null;
+      groups.forEach(function (x) { if (x.phase === phase) g = x; });
+      if (!g) { g = { phase: phase, items: [] }; groups.push(g); }
+      g.items.push({ step: step, idx: idx });
+    });
+    var stepsHtml = groups.map(function (g) {
+      return '<div class="pc-phase"><div class="pc-phase-title">' + esc(g.phase) + '</div><div class="pc-phase-items">' +
+        g.items.map(function (it) {
+          var key = 'project_' + p.id + '_' + it.idx;
+          return '<label class="proj-step" data-key="' + key + '">' +
+            '<input type="checkbox" class="project-check" data-key="' + key + '">' +
+            '<span class="ps-body"><span class="ps-text">' + esc(it.step.text) + '</span>' +
+            (it.step.detail ? '<span class="ps-detail">' + esc(it.step.detail) + '</span>' : '') +
+            '</span></label>';
+        }).join('') +
+      '</div></div>';
+    }).join('');
+    var topicsHtml = (p.topics || []).map(function (tid) { return chipHtml(tid, false); }).join('');
+    var linksHtml = (p.links || []).map(function (l) {
+      return '<a class="pc-link" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' \u2197</a>';
+    }).join('');
+    return '<article class="project-card" id="project-' + p.id + '" data-project-id="' + p.id + '" data-project-cat="' + p.cat + '" data-status="idle" style="--accent:' + color + '">' +
+      '<div class="pc-head">' +
+        '<span class="pc-icon">' + esc(p.icon) + '</span>' +
+        '<div class="pc-title-wrap">' +
+          '<div class="pc-pills">' +
+            '<span class="pc-pill pc-cat">' + esc(cat.name) + '</span>' +
+            '<span class="pc-pill diff-' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' +
+            '<span class="pc-pill">' + esc(p.effort) + '</span>' +
+          '</div>' +
+          '<h2 class="pc-title">' + esc(p.title) + '</h2>' +
+          '<p class="pc-tagline">' + esc(p.tagline) + '</p>' +
+        '</div>' +
+        '<div class="pc-progress-wrap">' +
+          '<span class="pc-status" data-project-status="' + p.id + '">Not started</span>' +
+          '<div class="progress-bar"><span class="progress-fill" data-project-fill="' + p.id + '"></span></div>' +
+          '<span class="pc-count" data-project-count="' + p.id + '">0 / ' + p.steps.length + ' steps</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pc-why"><strong>Why it matters:</strong> ' + esc(p.why) + '</div>' +
+      '<div class="pc-deliv"><strong>Deliverable:</strong> ' + esc(p.deliverable) + '</div>' +
+      '<div class="pc-meta">' +
+        '<a class="pc-repo" href="' + esc(p.repo.url) + '" target="_blank" rel="noopener">\u2325 ' + esc(p.repo.name) + ' \u2197</a>' +
+        (topicsHtml ? '<span class="pc-meta-label">Roadmap</span>' + topicsHtml : '') +
+      '</div>' +
+      '<div class="pc-steps">' + stepsHtml + '</div>' +
+      (linksHtml ? '<div class="pc-links"><span class="pc-meta-label">Starter links</span>' + linksHtml + '</div>' : '') +
+      '<div class="pc-foot">' +
+        '<button class="btn btn-primary" data-project-action="complete" data-project-id="' + p.id + '">Mark all done</button>' +
+        '<button class="btn btn-soft" data-project-action="reset" data-project-id="' + p.id + '">Reset</button>' +
+        '<span class="pc-foot-hint">Saves automatically in this browser</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function applyProjectFilters() {
+    if (!DATA.projects) return;
+    var cat = state.projectCat || 'all';
+    var hide = !!state.hideShipped;
+    var visible = 0;
+    DATA.projects.forEach(function (p) {
+      var card = document.getElementById('project-' + p.id);
+      if (!card) return;
+      var st = projectStats(p);
+      var shipped = st.total > 0 && st.done === st.total;
+      var show = (cat === 'all' || p.cat === cat) && !(hide && shipped);
+      card.classList.toggle('proj-hidden', !show);
+      if (show) visible++;
+    });
+    document.querySelectorAll('.pf-chip').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.projCat === cat);
+    });
+    var empty = document.getElementById('proj-empty');
+    if (empty) empty.hidden = visible !== 0;
+  }
+
+  function renderProjects() {
+    var wrap = document.getElementById('projects-wrap');
+    if (!wrap) return;
+    var totalSteps = 0;
+    DATA.projects.forEach(function (p) { totalSteps += p.steps.length; });
+    var catCounts = { all: DATA.projects.length };
+    DATA.projects.forEach(function (p) { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
+    var filterBtns = '<button class="pf-chip active" data-proj-cat="all">All <span class="pf-count">' + DATA.projects.length + '</span></button>' +
+      DATA.projectCategories.map(function (c) {
+        if (!catCounts[c.id]) return '';
+        return '<button class="pf-chip" data-proj-cat="' + c.id + '"><span>' + esc(c.icon) + '</span> ' + esc(c.name) +
+          ' <span class="pf-count">' + catCounts[c.id] + '</span></button>';
+      }).join('');
+    var cardsHtml = DATA.projects.map(projectCardHtml).join('');
+    var ritual = DATA.releaseRitual || [];
+    var ritualHtml = '';
+    if (ritual.length) {
+      ritualHtml = '<article class="ritual-card" id="release-ritual">' +
+        '<div class="ritual-head">' +
+          '<div><h2>Release ritual \u2014 every project ships with these</h2>' +
+          '<p>The difference between a repo and a portfolio piece. Use this checklist for every model, dataset or Space you publish.</p></div>' +
+          '<div class="ritual-progress"><span class="ritual-count" data-ritual-count>0 / ' + ritual.length + ' checks</span>' +
+          '<div class="progress-bar"><span class="progress-fill" data-ritual-fill></span></div></div>' +
+        '</div>' +
+        '<div class="ritual-grid">' +
+          ritual.map(function (text, i) {
+            var key = 'project_ritual_' + i;
+            return '<label class="ritual-item" data-key="' + key + '"><input type="checkbox" class="project-check" data-key="' + key + '"><span>' + esc(text) + '</span></label>';
+          }).join('') +
+        '</div>' +
+        '<div class="ritual-foot">' +
+          '<button class="btn btn-primary" data-project-action="ritual-complete">Mark all checks done</button>' +
+          '<button class="btn btn-ghost" data-project-action="ritual-reset">Reset checks</button>' +
+        '</div>' +
+      '</article>';
+    }
+    wrap.innerHTML =
+      '<div class="projects-hero">' +
+        '<div class="ph-eyebrow">Portfolio Tracker \u00b7 Open-Source AI 2026</div>' +
+        '<h1>Ship real AI engineering projects</h1>' +
+        '<p class="ph-sub">Seven build-in-public projects wired to your GitHub repos and the open-source AI landscape: derivatives + quantization, datasets + evals, demos (Spaces), agents/harnesses and inference. Tick steps as you ship \u2014 progress is saved in this browser.</p>' +
+        '<div class="ph-stats">' +
+          '<div class="ph-stat"><strong data-proj-stat="projects">0</strong><span>projects</span></div>' +
+          '<div class="ph-stat"><strong data-proj-stat="shipped">0</strong><span>shipped</span></div>' +
+          '<div class="ph-stat"><strong><span data-proj-stat="done">0</span> / <span data-proj-stat="total">' + totalSteps + '</span></strong><span>build steps done</span></div>' +
+          '<div class="ph-stat"><strong>' + ritual.length + '</strong><span>release checks</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="projects-toolbar">' +
+        '<div class="proj-filters" role="group" aria-label="Filter projects by category">' + filterBtns + '</div>' +
+        '<label class="proj-toggle"><input type="checkbox" id="proj-hide-shipped"> Hide shipped</label>' +
+      '</div>' +
+      '<div class="proj-list">' + cardsHtml + '</div>' +
+      '<div class="proj-empty" id="proj-empty" hidden>No projects match this filter \u2014 nice work shipping everything here.</div>' +
+      ritualHtml +
+      '<div class="overview-foot">Tip: project progress is separate from bookmark reading progress; related topic chips open the matching topic in the ' +
+      '<button class="link-btn" data-tab="roadmap">Roadmap</button>.</div>';
+    var hideCb = document.getElementById('proj-hide-shipped');
+    if (hideCb) hideCb.checked = state.hideShipped;
   }
 
   // ---------------------------------------------------------------- sidebar
@@ -934,6 +1258,11 @@ JS = r"""
         topicId: parts[2] && TOPICS[parts[2]] ? parts[2] : null
       };
     }
+    if (h === 'projects') return { tab: 'projects' };
+    if (h.indexOf('projects/') === 0) {
+      var pid = h.slice('projects/'.length).split('/')[0];
+      return { tab: 'projects', projectId: PROJECTS[pid] ? pid : null };
+    }
     if (h === 'checklist') return { tab: 'checklist' };
     return { tab: 'checklist', anchor: h };
   }
@@ -968,6 +1297,16 @@ JS = r"""
           closeDrawerDom();
           window.scrollTo(0, 0);
         }
+      }
+    } else if (r.tab === 'projects') {
+      closeDrawerDom();
+      if (r.projectId) {
+        setTimeout(function () {
+          var el = document.getElementById('project-' + r.projectId);
+          if (el) el.scrollIntoView({ behavior: prevTab === 'projects' ? 'smooth' : 'auto', block: 'start' });
+        }, 0);
+      } else {
+        window.scrollTo(0, 0);
       }
     } else {
       closeDrawerDom();
@@ -1037,6 +1376,32 @@ JS = r"""
 
     if (t.closest('#drawer-close')) { closeDrawerFromUi(); return; }
 
+    var catBtn = t.closest('[data-proj-cat]');
+    if (catBtn) {
+      state.projectCat = catBtn.dataset.projCat;
+      applyProjectFilters();
+      return;
+    }
+
+    var projAction = t.closest('[data-project-action]');
+    if (projAction && !projAction.disabled) {
+      var pa = projAction.dataset.projectAction;
+      if (pa === 'complete' || pa === 'reset') {
+        var pid = projAction.dataset.projectId;
+        var proj = PROJECTS[pid];
+        if (proj) {
+          proj.steps.forEach(function (_, i) { writeProjectStep('project_' + pid + '_' + i, pa === 'complete'); });
+          afterStateChange();
+        }
+      } else if (pa === 'ritual-complete' || pa === 'ritual-reset') {
+        (DATA.releaseRitual || []).forEach(function (_, i) {
+          writeProjectStep('project_ritual_' + i, pa === 'ritual-complete');
+        });
+        afterStateChange();
+      }
+      return;
+    }
+
     var actionBtn = t.closest('[data-topic-action]');
     if (actionBtn && state.topicId) {
       var cur = TOPICS[state.topicId];
@@ -1060,9 +1425,15 @@ JS = r"""
     if (t.matches('input.link-check')) {
       writeDone(t.dataset.url, t.checked);
       afterStateChange();
+    } else if (t.matches('input.project-check')) {
+      writeProjectStep(t.dataset.key, t.checked);
+      afterStateChange();
     } else if (t.matches('select.priority-select')) {
       writePrio(t.dataset.url, t.value);
       afterStateChange();
+    } else if (t.id === 'proj-hide-shipped') {
+      state.hideShipped = t.checked;
+      applyProjectFilters();
     }
   });
 
@@ -1099,6 +1470,7 @@ JS = r"""
     });
     renderSidebar();
     renderOverview();
+    renderProjects();
     initChecklistFilter();
     syncChecklistItems();
     window.addEventListener('hashchange', applyRoute);
@@ -1121,6 +1493,7 @@ def generate_html(bookmarks_data, roadmap, timestamp):
 
     topic_count = len(embedded["topics"])
     track_count = len(embedded["tracks"])
+    project_count = len(embedded["projects"])
 
     parts = []
     parts.append('<!DOCTYPE html>')
@@ -1128,7 +1501,7 @@ def generate_html(bookmarks_data, roadmap, timestamp):
     parts.append('<head>')
     parts.append('<meta charset="utf-8">')
     parts.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
-    parts.append('<title>AI Learning Roadmap &amp; Bookmarks</title>')
+    parts.append('<title>AI Learning Roadmap, Projects &amp; Bookmarks</title>')
     parts.append('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ctext y=\'.9em\' font-size=\'90\'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">')
     parts.append('<style>' + CSS + '</style>')
     parts.append('</head>')
@@ -1137,12 +1510,13 @@ def generate_html(bookmarks_data, roadmap, timestamp):
         '<header class="topbar">'
         '<div class="brand"><span class="brand-logo">\U0001f9ed</span>'
         '<div><div class="brand-title">AI Learning Roadmap</div>'
-        f'<div class="brand-sub">{total} bookmarks &middot; {topic_count} topics &middot; {track_count} tracks</div></div></div>'
+        f'<div class="brand-sub">{total} bookmarks &middot; {topic_count} topics &middot; {track_count} tracks &middot; {project_count} projects</div></div></div>'
         '<nav class="tabs" role="tablist" aria-label="Views">'
         '<button class="tab active" data-tab="roadmap" role="tab">Roadmap</button>'
+        '<button class="tab" data-tab="projects" role="tab">Projects</button>'
         '<button class="tab" data-tab="checklist" role="tab">Checklist</button>'
         '</nav>'
-        '<div class="global-progress" title="Overall progress">'
+        '<div class="global-progress" title="Bookmark reading progress">'
         '<div class="gp-text"><span id="gp-done">0</span> / <span id="gp-total">' + str(total) + '</span> done</div>'
         '<div class="gp-bar"><span class="gp-fill" id="gp-fill"></span></div>'
         '</div>'
@@ -1160,6 +1534,9 @@ def generate_html(bookmarks_data, roadmap, timestamp):
         '</div>'
         '</div>'
     )
+    parts.append('</section>')
+    parts.append('<section id="view-projects" class="view">')
+    parts.append('<div id="projects-wrap"></div>')
     parts.append('</section>')
     parts.append(build_checklist(folders, timestamp, total, empty_count))
     parts.append('</main>')

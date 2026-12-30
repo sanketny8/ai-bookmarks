@@ -3,7 +3,7 @@
 ## Purpose
 Maintain the `ai-bookmarks` GitHub repo (https://github.com/sanketny8/ai-bookmarks) as an updated index of Chrome "AI" folder bookmarks with:
 - Weekly cron automation
-- **AI Learning Roadmap** (roadmap.sh-style graph + topic drawer) and **Checklist** in `index-with-checkboxes.html`, sharing progress in `localStorage`
+- **AI Learning Roadmap** (roadmap.sh-style graph + topic drawer), **Projects** portfolio tracker (GitHub/HF build-in-public projects) and **Checklist** in `index-with-checkboxes.html`, sharing progress in `localStorage`
 - Plain bookmark list in `index.html`
 - Clean category organization via `organize_bookmarks.py` rules
 
@@ -37,11 +37,17 @@ PYTHON="/Library/Developer/CommandLineTools/usr/bin/python3"
    prerequisites (`deps` same track, `needs` cross track), regex matchers and
    curated starter resources. `roadmap.py` maps every bookmark to one or more
    topics (category hints + regex; category fallback if no regex matches).
-5. **Site generation** — `track_bookmarks.py` embeds the roadmap JSON + checklist
-   into a single self-contained `index-with-checkboxes.html`. Progress is stored
-   under the existing keys `bookmark_<url>` and `priority_<url>`, so the Roadmap
-   and Checklist tabs always agree.
-6. **NEW badges** — `bookmark_store.is_new_link()` compares Chrome's `date_added`
+5. **Projects tracker** — `projects_data.py` defines 7 portfolio projects mapped
+   to existing GitHub repos (`llm-finetuning-platform`, `enterprise-rag-system`,
+   `autonomous-llm-agents`, `ai-gateway-microservices`,
+   `llm-engineering-fundamentals`) plus a release ritual. Each project has phased
+   checkable steps, roadmap topic links, starter links and embedded JSON.
+6. **Site generation** — `track_bookmarks.py` embeds the roadmap JSON, projects
+   JSON + checklist into a single self-contained `index-with-checkboxes.html`.
+   Progress is stored under the existing keys `bookmark_<url>` and
+   `priority_<url>` (shared by Roadmap + Checklist) and `project_<project-id>_<step-index>`
+   / `project_ritual_<index>` for Projects.
+7. **NEW badges** — `bookmark_store.is_new_link()` compares Chrome's `date_added`
    against `.last_sync.json`. `track_bookmarks.py` updates `.last_sync.json`
    after a successful generation, so "NEW" shows until the next run.
 
@@ -131,7 +137,8 @@ crontab /tmp/cron_new.txt
 | `arxiv_titles.py` | arXiv ID -> canonical paper title map |
 | `roadmap_data.py` | Curriculum: `TRACKS` (10), `TOPICS` (52) with `deps`/`needs`/`match`/`starters`, category hints & fallbacks |
 | `roadmap.py` | Matches bookmarks to topics; builds JSON model; `--report` coverage CLI |
-| `track_bookmarks.py` | Generates `index-with-checkboxes.html` (Roadmap tab + Checklist tab, shared localStorage state) |
+| `projects_data.py` | Portfolio projects tracker: 7 projects, 70 checkable steps, categories, release ritual |
+| `track_bookmarks.py` | Generates `index-with-checkboxes.html` (Roadmap + Projects + Checklist tabs) |
 | `sync_bookmarks.py` | Generates plain `index.html` |
 | `index.html` | Deployed plain bookmark list |
 | `index-with-checkboxes.html` | Deployed interactive roadmap + checklist |
@@ -161,7 +168,7 @@ curated starter resources):
   matching nothing get `CATEGORY_FALLBACK[category]` (report shows these).
 
 ### UI behaviour (index-with-checkboxes.html)
-- **Top bar**: Roadmap | Checklist tabs + global progress bar.
+- **Top bar**: Roadmap | Projects | Checklist tabs + bookmark reading progress bar.
 - **Roadmap overview**: track cards with live progress; click to open a track.
 - **Track view**: left sidebar (track list with progress); graph view (SVG edges
   from `deps`, clickable node cards, hover highlights connected edges) and list
@@ -170,8 +177,14 @@ curated starter resources):
   "Unlocks" chips, your matched bookmarks (checkbox, priority select, category,
   NEW), gap callout when 0 bookmarks, curated starter resources, "Mark all read"
   / "Reset", prev/next topic, Esc or backdrop click to close.
+- **Projects tab**: project cards with category/status filters, "Hide shipped"
+  toggle, phased step checkboxes (`project_<id>_<index>`), per-project progress and
+  status (Not started / In progress / Shipped), roadmap topic chips, repo and
+  starter links, Mark all done / Reset, and a shared 8-point release ritual
+  (`project_ritual_<index>`). Deep links: `#projects`, `#projects/<project-id>`.
 - **Routing**: `#roadmap`, `#roadmap/<track-id>`, `#roadmap/<track-id>/<topic-id>`,
-  `#checklist`, and legacy checklist anchors like `#research-papers` all work.
+  `#projects`, `#projects/<project-id>`, `#checklist`, and legacy checklist anchors
+  like `#research-papers` all work.
 - **Checklist tab**: search box, category chips, per-category progress, the
   classic checkbox list, priority dropdowns, NEW badges, Niche AI Projects.
 
@@ -239,4 +252,5 @@ starter resources; save new Chrome bookmarks to fill the gap.
   - `~/Library/Application Support/Google/Chrome/Default/AccountBookmarks`
 - AI folder is under "Other bookmarks" root
 - Progress keys in browser `localStorage`: `bookmark_<url>` = `"true"`/`"false"`,
-  `priority_<url>` = `High`/`Medium`/`Low` (plus `roadmap_view_mode` for the toggle).
+  `priority_<url>` = `High`/`Medium`/`Low`, `project_<project-id>_<step-index>` and
+  `project_ritual_<index>` = `"true"`/`"false"` (plus `roadmap_view_mode` for the toggle).
