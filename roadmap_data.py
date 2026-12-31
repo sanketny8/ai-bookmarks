@@ -105,6 +105,7 @@ TOPICS = [
             ("3Blue1Brown: Essence of Linear Algebra", "https://www.3blue1brown.com/topics/linear-algebra"),
             ("Mathematics for Machine Learning (book)", "https://mml-book.github.io/"),
             ("3Blue1Brown: Bayes' theorem", "https://www.3blue1brown.com/lessons/bayes-theorem"),
+            ("aman.ai: Math", "https://aman.ai/primers/math/"),
         ],
     },
     {
@@ -126,6 +127,8 @@ TOPICS = [
             ("PyTorch: Learn the Basics", "https://pytorch.org/tutorials/beginner/basics/intro.html"),
             ("Kaggle: Python course", "https://www.kaggle.com/learn/python"),
             ("JAX Quickstart", "https://docs.jax.dev/en/latest/quickstart.html"),
+            ("aman.ai: Python 3", "https://aman.ai/primers/python/"),
+            ("aman.ai: PyTorch", "https://aman.ai/primers/pytorch/"),
         ],
     },
     {
@@ -147,6 +150,8 @@ TOPICS = [
             ("Google: Machine Learning Crash Course", "https://developers.google.com/machine-learning/crash-course"),
             ("StatQuest: Machine Learning playlist", "https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF"),
             ("Andrew Ng: Machine Learning Specialization", "https://www.coursera.org/specializations/machine-learning-introduction"),
+            ("aman.ai: ML Algorithms Comparative Analysis", "https://aman.ai/primers/ml-comp/"),
+            ("aman.ai: Bias Variance Tradeoff", "https://aman.ai/primers/bias-variance-tradeoff/"),
         ],
     },
     {
@@ -169,6 +174,8 @@ TOPICS = [
             ("Karpathy: Neural Networks — Zero to Hero", "https://karpathy.ai/zero-to-hero.html"),
             ("Dive into Deep Learning (free book)", "https://d2l.ai/"),
             ("3Blue1Brown: Neural Networks", "https://www.3blue1brown.com/topics/neural-networks"),
+            ("aman.ai: Neural Architectures", "https://aman.ai/primers/architectures/"),
+            ("aman.ai: DL Architectures Comparative Analysis", "https://aman.ai/primers/dl-comp/"),
         ],
     },
     {
@@ -189,6 +196,7 @@ TOPICS = [
             ("Sander Dieleman", "https://sander.ai/"),
             ("Andrej Karpathy", "https://karpathy.ai/"),
             ("Hugging Face Blog", "https://huggingface.co/blog"),
+            ("aman.ai: Distilled AI primers", "https://aman.ai/"),
         ],
     },
 
@@ -212,6 +220,8 @@ TOPICS = [
             ("Hugging Face LLM Course: Tokens & Tokenizers", "https://huggingface.co/learn/llm-course/chapter2/1"),
             ("Karpathy: Let's build the GPT Tokenizer", "https://www.youtube.com/watch?v=zduSFxRajkE"),
             ("tiktoken (OpenAI tokenizer)", "https://github.com/openai/tiktoken"),
+            ("aman.ai: Tokenization", "https://aman.ai/primers/tokenizer/"),
+            ("aman.ai: Embeddings", "https://aman.ai/primers/embeddings/"),
         ],
     },
     {
@@ -231,6 +241,8 @@ TOPICS = [
             ("The Illustrated Transformer", "https://jalammar.github.io/illustrated-transformer/"),
             ("Attention Is All You Need (paper)", "https://arxiv.org/abs/1706.03762"),
             ("Karpathy: Let's build a GPT", "https://www.youtube.com/watch?v=kCc8FmEb1nY"),
+            ("aman.ai: Transformers", "https://aman.ai/primers/transformers/"),
+            ("aman.ai: Attention", "https://aman.ai/primers/attention/"),
         ],
     },
     {
@@ -255,6 +267,9 @@ TOPICS = [
             ("The Big LLM Architecture Comparison (Raschka)", "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison"),
             ("Hugging Face: Mixture of Experts Explained", "https://huggingface.co/blog/moe"),
             ("RoFormer: Rotary Position Embedding (RoPE)", "https://arxiv.org/abs/2104.09864"),
+            ("aman.ai: Modern Transformer Architectures", "https://aman.ai/primers/modern-transformer-architectures/"),
+            ("aman.ai: Mixture-of-Experts (MoE)", "https://aman.ai/primers/mixture-of-experts/"),
+            ("aman.ai: State Space Models", "https://aman.ai/primers/state-space-models/"),
         ],
     },
     {
@@ -274,6 +289,8 @@ TOPICS = [
             ("DeepSeek-V3 Technical Report", "https://arxiv.org/abs/2412.19437"),
             ("The Llama 3 Herd of Models", "https://arxiv.org/abs/2407.21783"),
             ("Qwen3 Technical Report", "https://arxiv.org/abs/2505.09388"),
+            ("aman.ai: Qwen 3", "https://aman.ai/primers/qwen3/"),
+            ("aman.ai: DeepSeek-V4", "https://aman.ai/primers/deepseek-v4/"),
         ],
     },
     {
@@ -294,6 +311,7 @@ TOPICS = [
             ("Scaling Laws for Neural Language Models", "https://arxiv.org/abs/2001.08361"),
             ("Training Compute-Optimal LLMs (Chinchilla)", "https://arxiv.org/abs/2203.15556"),
             ("The Smol Training Playbook", "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook"),
+            ("aman.ai: Hyperparameter Tuning", "https://aman.ai/primers/hyperparameter-tuning/"),
         ],
     },
 
@@ -318,6 +336,8 @@ TOPICS = [
             ("Karpathy: nanoGPT", "https://github.com/karpathy/nanoGPT"),
             ("Karpathy: Let's build GPT from scratch", "https://www.youtube.com/watch?v=kCc8FmEb1nY"),
             ("Karpathy: Neural Networks — Zero to Hero", "https://karpathy.ai/zero-to-hero.html"),
+            ("aman.ai: Large Language Models (LLMs)", "https://aman.ai/primers/LLM/"),
+            ("aman.ai: Language Models", "https://aman.ai/primers/language-model/"),
         ],
     },
     {
@@ -340,6 +360,9 @@ TOPICS = [
             ("FineWeb: 15T-token pretraining dataset", "https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1"),
             ("The Smol Training Playbook", "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook"),
             ("The Llama 3 Herd of Models", "https://arxiv.org/abs/2407.21783"),
+            ("aman.ai: Data Quality/Filtering", "https://aman.ai/primers/data-filtering/"),
+            ("aman.ai: Padding and Packing", "https://aman.ai/primers/padding-and-packing/"),
+            ("aman.ai: Debugging Model Training", "https://aman.ai/primers/model-debugging/"),
         ],
     },
     {
@@ -361,6 +384,8 @@ TOPICS = [
             ("LoRA: Low-Rank Adaptation (paper)", "https://arxiv.org/abs/2106.09685"),
             ("QLoRA: Efficient Finetuning (paper)", "https://arxiv.org/abs/2305.14314"),
             ("Unsloth fine-tuning docs", "https://docs.unsloth.ai/"),
+            ("aman.ai: Parameter Efficient Fine-Tuning", "https://aman.ai/primers/parameter-efficient-fine-tuning/"),
+            ("aman.ai: Fine-tuning Models", "https://aman.ai/primers/fine-tuning-models/"),
         ],
     },
     {
@@ -380,6 +405,7 @@ TOPICS = [
             ("Sutton & Barto: Reinforcement Learning (book)", "http://incompleteideas.net/book/the-book-2nd.html"),
             ("OpenAI Spinning Up in Deep RL", "https://spinningup.openai.com/"),
             ("Hugging Face Deep RL Course", "https://huggingface.co/learn/deep-rl-course/unit0/introduction"),
+            ("aman.ai: Reinforcement Learning", "https://aman.ai/primers/reinforcement-learning/"),
         ],
     },
     {
@@ -406,6 +432,9 @@ TOPICS = [
             ("Hugging Face: Illustrating RLHF", "https://huggingface.co/blog/rlhf"),
             ("Direct Preference Optimization (DPO)", "https://arxiv.org/abs/2305.18290"),
             ("DeepSeek-R1: Incentivizing Reasoning via RL", "https://arxiv.org/abs/2501.12948"),
+            ("aman.ai: Post-Training Foundation Models", "https://aman.ai/primers/post-training-foundation-models/"),
+            ("aman.ai: Policy/Preference Optimization", "https://aman.ai/primers/preference-optimization/"),
+            ("aman.ai: Agentic Reinforcement Learning", "https://aman.ai/primers/agentic-RL/"),
         ],
     },
     {
@@ -431,6 +460,7 @@ TOPICS = [
             ("Megatron-LM: Training Multi-Billion Parameter Language Models", "https://arxiv.org/abs/1909.08053"),
             ("PyTorch FSDP tutorial", "https://pytorch.org/tutorials/intermediate/FSDP_tutorial.html"),
             ("How To Scale Your Model (JAX/TPU)", "https://jax-ml.github.io/scaling-book/"),
+            ("aman.ai: Distributed Training Parallelism", "https://aman.ai/primers/distributed-training-parallelism/"),
         ],
     },
 
@@ -455,6 +485,9 @@ TOPICS = [
             ("Anthropic: Prompt engineering overview", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"),
             ("Anthropic: Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"),
             ("OpenAI: Prompt engineering guide", "https://platform.openai.com/docs/guides/prompt-engineering"),
+            ("aman.ai: Prompt Engineering", "https://aman.ai/primers/prompt-engineering/"),
+            ("aman.ai: Context Engineering", "https://aman.ai/primers/context-engineering/"),
+            ("aman.ai: Loop and Graph Engineering", "https://aman.ai/primers/loop-and-graph-engineering/"),
         ],
     },
     {
@@ -479,6 +512,7 @@ TOPICS = [
             ("LangGraph: Memory concepts", "https://langchain-ai.github.io/langgraph/concepts/memory/"),
             ("Mem0: Memory layer for AI agents", "https://docs.mem0.ai/"),
             ("Letta (MemGPT) docs", "https://docs.letta.com/"),
+            ("aman.ai: LLM Context Length Extension", "https://aman.ai/primers/context-length-extension/"),
         ],
     },
     {
@@ -499,6 +533,7 @@ TOPICS = [
             ("Anthropic: Contextual Retrieval", "https://www.anthropic.com/news/contextual-retrieval"),
             ("LangChain: RAG from Scratch", "https://github.com/langchain-ai/rag-from-scratch"),
             ("Pinecone: Retrieval-Augmented Generation guide", "https://www.pinecone.io/learn/retrieval-augmented-generation/"),
+            ("aman.ai: Retrieval Augmented Generation (RAG)", "https://aman.ai/primers/RAG/"),
         ],
     },
     {
@@ -522,6 +557,7 @@ TOPICS = [
             ("Anthropic: Building effective agents", "https://www.anthropic.com/research/building-effective-agents"),
             ("Hugging Face LLM Course", "https://huggingface.co/learn/llm-course"),
             ("OpenAI Cookbook", "https://cookbook.openai.com/"),
+            ("aman.ai: Hallucination Detection and Mitigation", "https://aman.ai/primers/hallucination/"),
         ],
     },
     {
@@ -543,6 +579,9 @@ TOPICS = [
             ("Lil'Log: LLM Powered Autonomous Agents", "https://lilianweng.github.io/posts/2023-06-23-agent/"),
             ("Hugging Face Agents Course", "https://huggingface.co/learn/agents-course"),
             ("LangGraph docs", "https://langchain-ai.github.io/langgraph/"),
+            ("aman.ai: Agents", "https://aman.ai/primers/agents/"),
+            ("aman.ai: Agentic Design Patterns", "https://aman.ai/primers/agentic-design-patterns/"),
+            ("aman.ai: Harness Engineering", "https://aman.ai/primers/harness-engineering/"),
         ],
     },
     {
@@ -561,6 +600,7 @@ TOPICS = [
             ("MCP: Build your first server (quickstart)", "https://modelcontextprotocol.io/quickstart/server"),
             ("Anthropic: Introducing the Model Context Protocol", "https://www.anthropic.com/news/model-context-protocol"),
             ("MCP Python SDK", "https://github.com/modelcontextprotocol/python-sdk"),
+            ("aman.ai: Agentic AI Infrastructure and Security", "https://aman.ai/primers/agentic-ai-infrastructure-and-security/"),
         ],
     },
     {
@@ -583,6 +623,8 @@ TOPICS = [
             ("A Survey of Self-Evolving Agents", "https://arxiv.org/abs/2507.21046"),
             ("Stanford CS329A: Self-Improving AI Agents", "https://cs329a.stanford.edu/"),
             ("A Self-Improving Coding Agent", "https://arxiv.org/abs/2504.15228"),
+            ("aman.ai: Recursive Self Improvement (RSI)", "https://aman.ai/primers/recursive-self-improvement/"),
+            ("aman.ai: Agent Skills", "https://aman.ai/primers/agent-skills/"),
         ],
     },
 
@@ -613,6 +655,7 @@ TOPICS = [
             ("Modal: GPU Glossary", "https://modal.com/gpu-glossary"),
             ("Cornell Virtual Workshop: GPU Architecture", "https://cvw.cac.cornell.edu/gpu-architecture"),
             ("Roofline Model (overview)", "https://en.wikipedia.org/wiki/Roofline_model"),
+            ("aman.ai: GPU Architecture", "https://aman.ai/primers/gpu-architecture/"),
         ],
     },
     {
@@ -636,6 +679,7 @@ TOPICS = [
             ("GPU Puzzles (srush)", "https://github.com/srush/GPU-Puzzles"),
             ("Triton: Tutorials", "https://triton-lang.org/main/getting-started/tutorials/index.html"),
             ("How to Optimize a CUDA Matmul Kernel", "https://siboehm.com/articles/22/CUDA-MMM"),
+            ("aman.ai: FlashAttention", "https://aman.ai/primers/flashattention/"),
         ],
     },
     {
@@ -675,6 +719,9 @@ TOPICS = [
             ("GPTQ: Post-Training Quantization (paper)", "https://arxiv.org/abs/2210.17323"),
             ("AWQ: Activation-aware Weight Quantization (paper)", "https://arxiv.org/abs/2306.00978"),
             ("BitNet b1.58: 1-bit LLMs (paper)", "https://arxiv.org/abs/2402.17764"),
+            ("aman.ai: Quantization", "https://aman.ai/primers/quantization/"),
+            ("aman.ai: Model Compression", "https://aman.ai/primers/model-compression/"),
+            ("aman.ai: Knowledge Distillation", "https://aman.ai/primers/knowledge-distillation/"),
         ],
     },
     {
@@ -724,6 +771,7 @@ TOPICS = [
             ("SGLang documentation", "https://docs.sglang.ai/"),
             ("Inside vLLM: Anatomy of a High-Throughput LLM Inference System", "https://aleksagordic.com/blog/vllm"),
             ("LLM Inference Handbook (Modal)", "https://handbook.modular.com/"),
+            ("aman.ai: Model Acceleration", "https://aman.ai/primers/model-acceleration/"),
         ],
     },
     {
@@ -765,6 +813,7 @@ TOPICS = [
             ("Fast Inference from Transformers via Speculative Decoding", "https://arxiv.org/abs/2211.17192"),
             ("Medusa: Simple LLM Inference Acceleration Framework", "https://arxiv.org/abs/2401.10774"),
             ("Hugging Face: Assisted Generation / Speculative Decoding", "https://huggingface.co/blog/assisted-generation"),
+            ("aman.ai: Speculative Decoding", "https://aman.ai/primers/speculative-decoding/"),
         ],
     },
 
@@ -788,6 +837,7 @@ TOPICS = [
             ("Stanford CS231n: Deep Learning for Computer Vision", "https://cs231n.stanford.edu/"),
             ("Foundations of Computer Vision (book)", "https://visionbook.mit.edu/"),
             ("Justin Johnson: Deep Learning for Computer Vision (YouTube)", "https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r"),
+            ("aman.ai: Convolutional Neural Networks (CNNs)", "https://aman.ai/primers/cnn/"),
         ],
     },
     {
@@ -808,6 +858,7 @@ TOPICS = [
             ("An Image is Worth 16x16 Words (ViT paper)", "https://arxiv.org/abs/2010.11929"),
             ("Masked Autoencoders Are Scalable Vision Learners", "https://arxiv.org/abs/2111.06377"),
             ("DINOv2: Learning Robust Visual Features without Supervision", "https://arxiv.org/abs/2304.07193"),
+            ("aman.ai: Vision Transformer (ViT)", "https://aman.ai/primers/vit/"),
         ],
     },
     {
@@ -852,6 +903,8 @@ TOPICS = [
             ("Visual Instruction Tuning (LLaVA paper)", "https://arxiv.org/abs/2304.08485"),
             ("Multimodal Deep Learning (survey)", "https://arxiv.org/abs/2301.04856"),
             ("Qwen2.5-VL Technical Report", "https://arxiv.org/abs/2502.13923"),
+            ("aman.ai: Vision-Language Models (VLMs)", "https://aman.ai/primers/VLM/"),
+            ("aman.ai: CLIP", "https://aman.ai/primers/CLIP/"),
         ],
     },
     {
@@ -899,6 +952,7 @@ TOPICS = [
             ("Flow Matching for Generative Modeling", "https://arxiv.org/abs/2210.02747"),
             ("The Illustrated Stable Diffusion (Alammar)", "https://jalammar.github.io/illustrated-stable-diffusion/"),
             ("Hugging Face Diffusion Models Course", "https://huggingface.co/learn/diffusion-course/unit0/1"),
+            ("aman.ai: Diffusion Models", "https://aman.ai/primers/diffusion-models/"),
         ],
     },
     {
@@ -920,6 +974,7 @@ TOPICS = [
             ("Simple and Effective Masked Diffusion Language Models", "https://arxiv.org/abs/2406.07524"),
             ("Awesome Discrete Diffusion Models", "https://github.com/kuleshov-group/awesome-discrete-diffusion-models"),
             ("How to Build a Diffusion Language Model (Kuleshov group)", "https://kuleshov-group.github.io/"),
+            ("aman.ai: Diffusion LLMs / Discrete Diffusion Models (dLLMs)", "https://aman.ai/primers/diffusion-LLMs/"),
         ],
     },
     {
@@ -943,6 +998,8 @@ TOPICS = [
             ("AudioLDM: Text-to-Audio Generation with Latent Diffusion", "https://arxiv.org/abs/2301.12503"),
             ("Visual Autoregressive Modeling (VAR)", "https://arxiv.org/abs/2404.02905"),
             ("Show-o: Unified Multimodal Understanding and Generation", "https://arxiv.org/abs/2408.12528"),
+            ("aman.ai: Veo 3", "https://aman.ai/primers/Veo3/"),
+            ("aman.ai: GPT-4o Native Image Generation", "https://aman.ai/primers/gpt4o-native-image-generation/"),
         ],
     },
     {
@@ -963,6 +1020,8 @@ TOPICS = [
             ("World Models interactive site", "https://worldmodels.github.io/"),
             ("Awesome World Models", "https://github.com/knightnemo/Awesome-World-Models"),
             ("DreamerV3: Mastering Diverse Domains through World Models", "https://arxiv.org/abs/2301.04104"),
+            ("aman.ai: World Models: Rendering, Simulation, Planning, and JEPA", "https://aman.ai/primers/world-modeling/"),
+            ("aman.ai: Cosmos 3", "https://aman.ai/primers/cosmos-3/"),
         ],
     },
 
@@ -1054,6 +1113,7 @@ TOPICS = [
             ("A Survey on Robotics with Foundation Models", "https://arxiv.org/abs/2402.02385"),
             ("Awesome-Embodied-AI", "https://github.com/haoranD/Awesome-Embodied-AI"),
             ("Embodied AI Agents: Modeling the World", "https://arxiv.org/abs/2506.22355"),
+            ("aman.ai: Physical AI", "https://aman.ai/primers/physical-ai/"),
         ],
     },
     {
@@ -1101,6 +1161,7 @@ TOPICS = [
             ("A Mathematical Framework for Transformer Circuits", "https://transformer-circuits.pub/2021/framework/index.html"),
             ("Neel Nanda: Concrete Steps to Get Started in Mech Interp", "https://www.neelnanda.io/mechanistic-interpretability/getting-started"),
             ("ARENA: Alignment Research Engineer Accelerator", "https://www.arena.education/"),
+            ("aman.ai: Model Interpretability", "https://aman.ai/primers/model-interpretability/"),
         ],
     },
     {
@@ -1146,6 +1207,8 @@ TOPICS = [
             ("NVIDIA Garak: LLM vulnerability scanner", "https://github.com/NVIDIA/garak"),
             ("HELM: Holistic Evaluation of Language Models", "https://crfm.stanford.edu/helm/"),
             ("Hamel Husain: Your AI Product Needs Evals", "https://hamel.dev/blog/posts/evals/"),
+            ("aman.ai: LLM/VLM Benchmarks", "https://aman.ai/primers/benchmarks/"),
+            ("aman.ai: LLM-as-a-Judge / Autoraters", "https://aman.ai/primers/LLM-as-a-judge/"),
         ],
     },
 
@@ -1194,6 +1257,8 @@ TOPICS = [
             ("Made-With-ML (Goku Mohandas)", "https://github.com/GokuMohandas/Made-With-ML"),
             ("Machine Learning Engineering Open Book (stas00)", "https://github.com/stas00/ml-engineering"),
             ("Machine Learning Systems (CS249r)", "https://mlsysbook.ai/"),
+            ("aman.ai: LLMOps", "https://aman.ai/primers/LLMOps/"),
+            ("aman.ai: MLOps Tooling", "https://aman.ai/primers/mlops-tooling/"),
         ],
     },
     {
@@ -1214,6 +1279,8 @@ TOPICS = [
             ("Arize Phoenix documentation", "https://docs.arize.com/phoenix"),
             ("Hamel Husain: Your AI Product Needs Evals", "https://hamel.dev/blog/posts/evals/"),
             ("OpenTelemetry: GenAI semantic conventions", "https://opentelemetry.io/docs/specs/semconv/gen-ai/"),
+            ("aman.ai: Data Drift", "https://aman.ai/primers/drift/"),
+            ("aman.ai: MLOps Testing", "https://aman.ai/primers/mlops-testing/"),
         ],
     },
     {

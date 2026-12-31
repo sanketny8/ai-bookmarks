@@ -46,8 +46,8 @@ PYTHON="/Library/Developer/CommandLineTools/usr/bin/python3"
    `autonomous-llm-agents`, `ai-gateway-microservices`, `mini-inference-engine`,
    `llm-engineering-fundamentals`); 15 start brand-new repos (`repo.new = True`,
    linking to GitHub's new-repo page with the name pre-filled). Each project has
-   phased checkable steps (8 or 10), roadmap topic links, starter links and
-   embedded JSON.
+   phased checkable steps (8 or 10), roadmap topic links, starter links (including
+   relevant aman.ai primers on 21 of 22 projects) and embedded JSON.
 6. **Site generation** — `track_bookmarks.py` embeds the roadmap JSON, projects
    JSON + checklist into a single self-contained `index-with-checkboxes.html`.
    Progress is stored under the existing keys `bookmark_<url>` and
@@ -168,6 +168,8 @@ curated starter resources):
 
 ### Editing the roadmap
 - Edit `roadmap_data.py` (`TRACKS`, `TOPICS`) to add/change topics, regex matchers or starter links.
+- Curated starters also include Aman Chadha's [aman.ai](https://aman.ai/) "Distilled AI" primers
+  (40 of 52 topics) for deeper dives on architecture, agents/MCP, RL, kernels, diffusion, robotics and evals.
 - Run `roadmap.py --report` to check per-topic coverage and see unmatched / fallback links.
 - Regexes are matched case-insensitively against `(bookmark name + " " + url)`.
 - Every organizer category can add base topics via `CATEGORY_TOPICS`; links
