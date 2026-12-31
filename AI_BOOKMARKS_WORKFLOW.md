@@ -33,7 +33,7 @@ PYTHON="/Library/Developer/CommandLineTools/usr/bin/python3"
    are replaced with the real paper title from `arxiv_titles.py` (`<title> (arXiv:<id>)`).
 3. **Categorization** — `organize_bookmarks.categorize()` applies `RULES` (first
    match wins) and drops non-AI links.
-4. **Roadmap mapping** — `roadmap_data.py` defines 10 tracks and 52 topics with
+4. **Roadmap mapping** — `roadmap_data.py` defines 13 tracks and 84 topics with
    prerequisites (`deps` same track, `needs` cross track), regex matchers and
    curated starter resources. `roadmap.py` maps every bookmark to one or more
    topics (category hints + regex; category fallback if no regex matches).
@@ -141,7 +141,7 @@ crontab /tmp/cron_new.txt
 | `organize_bookmarks.py` | Categorization rules (`RULES`, `categorize()`), `--apply` rewrites Chrome bookmarks |
 | `bookmark_store.py` | Shared loader: union of `Bookmarks` + `AccountBookmarks`, dedupe, arXiv title enrichment, priority / NEW helpers |
 | `arxiv_titles.py` | arXiv ID -> canonical paper title map |
-| `roadmap_data.py` | Curriculum: `TRACKS` (10), `TOPICS` (52) with `deps`/`needs`/`match`/`starters`, category hints & fallbacks |
+| `roadmap_data.py` | Curriculum: `TRACKS` (13), `TOPICS` (84) with `deps`/`needs`/`match`/`starters`, category hints & fallbacks |
 | `roadmap.py` | Matches bookmarks to topics; builds JSON model; `--report` coverage CLI |
 | `projects_data.py` | Portfolio projects tracker: 22 projects, 11 categories, 190 checkable steps, release ritual |
 | `track_bookmarks.py` | Generates `index-with-checkboxes.html` (Roadmap + Projects + Checklist tabs) |
@@ -153,23 +153,39 @@ crontab /tmp/cron_new.txt
 ---
 
 ## Roadmap Structure
-10 tracks, 52 topics, 1 topic currently has zero bookmarks (shown as a gap with
-curated starter resources):
-1. **AI & ML Foundations** — Math, Python/PyTorch/JAX, ML Fundamentals, Deep Learning, Blogs/People/Tools
-2. **Models & Architecture** — Tokenization, Transformers, Modern LLM Architectures, Open Models, Scaling Laws
-3. **Training AI Models** — Build an LLM from Scratch, Pretraining & Data, Fine-tuning/PEFT, RL, Post-training/RL for LLMs, Distributed Training
-4. **LLM Engineering & Agents** — Prompting, Memory/Long Context, RAG, LLM Apps, Agents, MCP, Self-Improving AI
-5. **Inference & GPU Systems** — GPU Architecture, CUDA/Triton Kernels, TPUs, Quantization, KV Cache, Serving Engines, Distributed Serving, Speculative Decoding
-6. **Computer Vision** — CV/CNN Basics, ViT, Detection/Segmentation, VLMs, Video/3D
-7. **Generative AI & World Models** — Diffusion/Flow Matching, Diffusion LMs, Image/Video/Audio Generation, World Models
-8. **Robotics & Embodied AI** — Robotics Fundamentals, Imitation Learning, VLA Models, Embodied AI, Simulation & Sim-to-Real
-9. **Interpretability, Alignment & Safety** — Mech Interp, Alignment, Evals/Red-teaming
-10. **MLOps & AI Infrastructure** — ML/AI System Design, Deployment/MLOps, Observability, GPU Cloud/Cost
+13 tracks, 84 topics, 495 curated starter links. 11 topics currently have zero
+matched bookmarks (shown as gaps with curated starter resources): Simulation &
+Sim-to-Real, Data Curation/Synthetic Data & Tokenizers, Compilers/Runtimes &
+Numerics, Video Generation Architectures, AI Control/Oversight & Agent Security,
+Audio LLMs & Real-Time Voice Agents, all 3 AI for Science topics, Research
+Methods, and Open-Source Contribution.
+1. **AI & ML Foundations** (5) — Math, Python/PyTorch/JAX, ML Fundamentals, Deep Learning, Blogs/People/Tools
+2. **Models & Architecture** (9) — Tokenization, Transformers, Modern LLM Architectures, Open Models, Scaling Laws, Mixture of Experts (MoE), Attention Variants & Long-Context Efficiency, State-Space Models/RNNs & Hybrids, Looped & Recursive Transformers
+3. **Training AI Models** (12) — Build an LLM from Scratch, Pretraining & Data, Fine-tuning/PEFT, RL, Post-training/RL for LLMs, Distributed Training, Optimization & Training Dynamics, Data Curation/Synthetic Data & Tokenizers, Deep RL Algorithms, Reasoning Models & Test-Time Compute, Agentic RL & Verifiable Environments, Distillation & Model Compression
+4. **LLM Engineering & Agents** (10) — Prompting, Memory/Long Context, RAG, LLM Apps, Agents, MCP, Self-Improving AI, Coding Agents & Repo-Scale AI, Agent Evaluation & Reliability, Computer-Use & Browser Agents
+5. **Inference & GPU Systems** (10) — GPU Architecture, CUDA/Triton Kernels, TPUs, Quantization, KV Cache, Serving Engines, Distributed Serving, Speculative Decoding, Compilers/Runtimes & Numerics, On-Device & Edge Inference
+6. **Computer Vision** (6) — CV/CNN Basics, ViT, Detection/Segmentation/Tracking, VLMs, Video/3D & Gaussian Splatting, Video Understanding & Video LLMs
+7. **Generative AI & World Models** (7) — Diffusion/Flow Matching, Diffusion LMs, Image/Video/Audio Generation, World Models, Video Generation Architectures, 3D & Spatial Generative Models, Unified & Autoregressive Image Generation
+8. **Robotics & Embodied AI** (6) — Robotics Fundamentals, Imitation Learning, VLA Models, Embodied AI, Simulation & Sim-to-Real, Manipulation/Locomotion & Dexterity
+9. **Interpretability, Alignment & Safety** (6) — Mech Interp, Alignment, Evals/Red-teaming, AI Control/Oversight & Agent Security, Eval Science & Measurement, AI Governance/Privacy & Responsible AI
+10. **MLOps & AI Infrastructure** (4) — ML/AI System Design, Deployment/MLOps, Observability, GPU Cloud/Cost
+11. **Speech, Audio & Music** (3) — Speech Recognition & Synthesis (ASR/TTS), Audio LLMs & Real-Time Voice Agents, Music & Audio Generation
+12. **AI for Science** (3) — AI for Science Foundations, AI for Biology & Drug Discovery, AI for Weather/Climate & Geospatial
+13. **Research & Open Source** (3) — Research Methods: Read, Reproduce & Write, Open-Source Contribution & Maintainership, Technical Writing/Talks & Research Career
+
+Curriculum refresh: expanded from 10 tracks / 52 topics to 13 / 84 to close gaps
+in RL training (Deep RL, reasoning/test-time compute, agentic RL, distillation),
+optimization/data engineering, video model architectures, 3D/unified generation,
+coding & computer-use agents, compilers/runtimes, edge inference, AI control,
+eval science, governance, speech/audio/music, AI for science, and research/OSS
+craft — informed by Sebastian Raschka's LLMs-from-scratch, reasoning-from-scratch
+and magazine curriculum plus aman.ai primers.
 
 ### Editing the roadmap
 - Edit `roadmap_data.py` (`TRACKS`, `TOPICS`) to add/change topics, regex matchers or starter links.
 - Curated starters also include Aman Chadha's [aman.ai](https://aman.ai/) "Distilled AI" primers
-  (40 of 52 topics) for deeper dives on architecture, agents/MCP, RL, kernels, diffusion, robotics and evals.
+  (61 of 84 topics; 99 starter links) for deeper dives on architecture, agents/MCP, RL,
+  kernels, diffusion, robotics, speech, interpretability, privacy and evals.
 - Run `roadmap.py --report` to check per-topic coverage and see unmatched / fallback links.
 - Regexes are matched case-insensitively against `(bookmark name + " " + url)`.
 - Every organizer category can add base topics via `CATEGORY_TOPICS`; links
